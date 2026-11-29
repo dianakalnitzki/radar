@@ -6,8 +6,9 @@ const { extractCoing } = createRequire(import.meta.url)("./extract.cjs");
 const EXTRACT = (process.env.PROBE_URLS || "").startsWith("coing:");
 const MULTI = (process.env.PROBE_URLS || "").startsWith("multi:");
 const IMGS = (process.env.PROBE_URLS || "").startsWith("imgs:");
+const PICS = (process.env.PROBE_URLS || "").startsWith("pics:");
 const X = createRequire(import.meta.url)("./extract.cjs");
-const urls = (process.env.PROBE_URLS || "https://coing.co/").replace(/^(coing|multi|imgs):/, "").split(",");
+const urls = (process.env.PROBE_URLS || "https://coing.co/").replace(/^(coing|multi|imgs|pics):/, "").split(",");
 const b = await chromium.launch();
 const ctx = await b.newContext({ locale: "he-IL", timezoneId: "Asia/Jerusalem" });
 let out = "";
@@ -20,6 +21,11 @@ for (const u of urls) {
     p.on("response", (r) => { const ct = r.headers()["content-type"] || ""; if (/json/.test(ct)) reqs.push(r.url()); });
     await p.waitForTimeout(8000);
     for (let i = 0; i < 6; i++) { await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(800); }
+    if (PICS) {
+      await p.waitForTimeout(3000);
+      const r = await p.evaluate(() => ({ og: (document.querySelector('meta[property="og:image"]') || {}).content, imgs: [...document.images].map((i) => `${i.naturalWidth}x${i.naturalHeight} ${i.className} ${i.currentSrc || i.src}`).slice(0, 25), bgs: [...document.querySelectorAll("*")].map((x) => getComputedStyle(x).backgroundImage).filter((b) => b && b.startsWith("url(")).slice(0, 10) }));
+      out += `\n\n===== ${u}\n${JSON.stringify(r, null, 1)}`; await p.close(); continue;
+    }
     if (IMGS) {
       await p.setViewportSize({ width: 1400, height: 900 });
       for (let i = 0; i < 40; i++) { await p.evaluate(() => window.scrollBy(0, 1500)); await p.waitForTimeout(400); }
