@@ -83,11 +83,11 @@ async function main() {
       await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
       let evs = [];
       if (!["tlv", "coing", "digitel"].includes(s.kind)) await loadAll(page);
-      if (s.kind === "digitel") evs = await page.evaluate(`${tlvClass.toString()};(${extractDigitel.toString()})()`);
+      if (s.kind === "digitel") evs = await page.evaluate(`(() => { ${tlvClass.toString()}; return (${extractDigitel.toString()})(); })()`);
       else if (s.kind === "barby") evs = await page.evaluate(`(${extractBarby.toString()})()`);
       else
       if (s.kind === "coing") { await page.waitForTimeout(2500); evs = (await page.evaluate(`(${extractCoing.toString()})()`)).events; }
-      else if (s.kind === "tlv") evs = await page.evaluate(`${tlvClass.toString()};(${extractTLV.toString()})()`);
+      else if (s.kind === "tlv") evs = await page.evaluate(`(() => { ${tlvClass.toString()}; return (${extractTLV.toString()})(); })()`);
       else if (s.kind === "auto" || s.kind === "ld") {
         evs = await page.evaluate(`(${extractLD.toString()})(${JSON.stringify(s.opts || {})})`);
         if (!evs.length && s.kind === "auto") evs = await page.evaluate(`(${extractGeneric.toString()})(${JSON.stringify(s.opts || {})})`);

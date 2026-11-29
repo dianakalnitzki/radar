@@ -319,11 +319,12 @@ function areaXY(x,y){x=+x;y=+y;if(!x||!y)return "";
 function area(v,u,x,y){const a=areaXY(x,y);if(a)return a;for(const [n,ks] of AREAS) if(ks.some(k=>v.includes(k)))return n;for(const [re,n] of COING_AREA) if(u&&/coing\.co/.test(u)&&re.test(u))return n;return streetArea(v)}
 
 const FILM=/הקרנ|סרט|קולנוע|סינמה|סינמטק|טרום בכורה|cinema|film|screening|דוקאביב/i;
-const KID=/הורה וילד|קטנטנים והורים|אימהות ובנות|אמהות ובנות|אמא ובת|אבא ובת|אמא ובן|אבא ובן|גן חובה|כיתה [א-ו]\b|כיתות [א-ו]|פסטיגל|פסטיבל חנוכה|קידס|kids market|רביעי של יצירה|חנוכי|עששית|פינה בגינה|סביבון|סופגני|ילדים|לילדים|הצגת ילדים|הצגה לילדים|שעת סיפור|לכל המשפחה|למשפחות|משפחתי|גיל הרך|פעוט|קטנטנים|הורה וילד|הורים וילדים|להורה|ג.ימבורי|משחקי?יה|תיאטרון בובות|בובנאות|מדובב|לגילאי|לגילי|גילאי \d|מגיל [2-9]\b|kids|family|children|חנוכה לילדים|קייטנ|ספריית ילדים|הצגת חנוכה|הפעלה/i;
-const JUNK=/זחילה|בייבי|baby|תינוקות|לידה עד|גיל לידה|הורות|להורים|סדנת הורים|מפגש הורים|הורי אשכול|הורי |לימודי הורים|הדרכת הורים|60\+|גמלא|אזרח הוותיק|אזרחים ותיקים|לוותיקים|לבני נוער|\(נוער\)|לנוער|נוער |1418|דיגיתל נגיש|צרכים מיוחדים|ייעוץ|הדרכה וייעוץ|תינוק|הנקה|הריון|לאחר לידה|אחרי לידה|גיל המעבר|עם הבייבי|חל"ד|אודישנים|כיתת אמן|השתלמות|ליווי התפתחותי|הרשמה ל/i;
+const KID=/הפנינג|קטנטנים|נערות|נערים|פוקימון|רביעי של סיפור|תיאטרון סיפור|גינת קסמים|יצירה ברחבה|פעילויות בוקר|סדנת אוריגמי|סביבונ|תהלוכ|עששיות|הדלקת נר|יריד חנוכה|פעילות המכבים|משחקי אור|אור בכל בית|חנוכה במרכז|חנוכה במזא|חנוכה 2026 במרכז|מאירים את השכונה|חנוכה קהילתי|חנוכה יפואי|חנוכה בצהלה|חנוכה באווירה|חנוכה של ניסים|ימי חנוכה|האקדמיה של עתיקות|חנוכת הבית במוז|הורה וילד|קטנטנים והורים|אימהות ובנות|אמהות ובנות|אמא ובת|אבא ובת|אמא ובן|אבא ובן|גן חובה|כיתה [א-ו]\b|כיתות [א-ו]|פסטיגל|פסטיבל חנוכה|קידס|kids market|רביעי של יצירה|חנוכי|עששית|פינה בגינה|סביבון|סופגני|ילדים|לילדים|הצגת ילדים|הצגה לילדים|שעת סיפור|לכל המשפחה|למשפחות|משפחתי|גיל הרך|פעוט|קטנטנים|הורה וילד|הורים וילדים|להורה|ג.ימבורי|משחקי?יה|תיאטרון בובות|בובנאות|מדובב|לגילאי|לגילי|גילאי \d|מגיל [2-9]\b|kids|family|children|חנוכה לילדים|קייטנ|ספריית ילדים|הצגת חנוכה|הפעלה/i;
+const JUNK=/^חוג|חוג |חוגי |חוגים|שיעור |שיעורי |קורס|סדרת מפגשים|מפגשים שבועיים|מחזור |סמסטר|הרשמה לשנת|מטפלות|רישום לחוגים|מדריך לרישום|נדחה|בוטל|זחילה|בייבי|baby|תינוקות|לידה עד|גיל לידה|הורות|להורים|סדנת הורים|מפגש הורים|הורי אשכול|הורי |לימודי הורים|הדרכת הורים|60\+|גמלא|אזרח הוותיק|אזרחים ותיקים|לוותיקים|לבני נוער|\(נוער\)|לנוער|נוער |1418|דיגיתל נגיש|צרכים מיוחדים|ייעוץ|הדרכה וייעוץ|תינוק|הנקה|הריון|לאחר לידה|אחרי לידה|גיל המעבר|עם הבייבי|חל"ד|אודישנים|כיתת אמן|השתלמות|ליווי התפתחותי|הרשמה ל/i;
 const SPORT=/פילאטיס|יוגה|אימון|פונקציונלי|פלור בר|פלדנקרייז|מתיחות|stretch|גלישה|קליסטניקס|ריצה|הליכה נורדית|זומבה|ערסלים|טניס|פיקלבול|כדורעף|כדורגל|כדורסל|שחייה|שחיה|רכיבה|אופניים|קרוספיט|ספורט|כושר|התעמלות|טאי צ.י|צ.י קונג|אקרו|קפוארה|בוקס|אגרוף|לחימה|קראטה|ג.ודו|טיפוס|סאפ|חתירה|שייט/i;
-const NOTKID=/18\+|למבוגרים|מבוגרים בלבד|סטנדאפ|ערב |מסיבת|בר |אלכוהול|הרצאה/;
-function mk(d,t,ti,ve,pr,or,c,dg,u,age,mem,img,ds){const U=url(u);if(c!=="k"&&(SPORT.test(ti)||(arguments[13]&&arguments[13].includes("ספורט")&&!/מופע|הצגה|הופעה/.test(ti))))c="sp";if(c!=="k"&&!NOTKID.test(ti)&&(KID.test(ti+" "+ve+" "+(ds||""))||(c==="t"&&[5,6].includes(new Date(d+"T12:00").getDay())&&t<"13:30")||(age&&/^\d/.test(age)&&parseInt(age)<12)))c="k";if((c==="c"||c==="t"||c==="m")&&/סדנ|workshop/i.test(ti))c="w";if((c==="c"||c==="t")&&FILM.test(ti+" "+ve)&&!/תערוכ|הרצאה בלבד/.test(ti))c="f";if(c!=="k"&&/jaffacinema|cinema\.co\.il|radical\.org\.il\/(calendar\/)?movies/.test(String(u)))c="f";pr=(pr===undefined)?null:pr;or=or||null;const og=orgOf(ti,ve,U);const rad=/רדיקל/.test(ve)||/radical/i.test(U);return {rad,mem:rad?(mem||null):null,id:d+t+ti,d,t,ti,ve,pr,or,c,dg:!!dg,u:U,age:age||null,area:area(ve,u,arguments[15],arguments[16]),img:img||null,tags:arguments[13]||null,aud:arguments[14]||null,src:src(U),org:og.o,muni:og.muni,city:!!og.city,save:(or&&pr!==null&&or>pr)?Math.round((1-pr/or)*100):0}}
+const NOTKID=/18\+|למבוגרים|ג.אז|שירה בציבור|מבוגרים בלבד|סטנדאפ|ערב |מסיבת|בר |אלכוהול|הרצאה/;
+const KIDSTRONG=/קטנטנים|הורים וילדים|הורה וילד|פעוט|אורנה פורת|לכל המשפחה/;
+function mk(d,t,ti,ve,pr,or,c,dg,u,age,mem,img,ds){const U=url(u);if(KIDSTRONG.test(ti))c="k";if(/coing/.test(u)&&/חנוכה/.test(ti)&&!/מבוגרים|ג.אז|ערב|מסיבת חנוכה ב|כריסמס|נרות בכלי/.test(ti))c="k";if(c!=="k"&&(SPORT.test(ti)||(arguments[13]&&arguments[13].includes("ספורט")&&!/מופע|הצגה|הופעה/.test(ti))))c="sp";if(c!=="k"&&!NOTKID.test(ti)&&(KID.test(ti+" "+ve+" "+(ds||""))||(c==="t"&&[5,6].includes(new Date(d+"T12:00").getDay())&&t<"13:30")||(age&&/^\d/.test(age)&&parseInt(age)<12)))c="k";if((c==="c"||c==="t"||c==="m")&&/סדנ|workshop/i.test(ti))c="w";if((c==="c"||c==="t")&&FILM.test(ti+" "+ve)&&!/תערוכ|הרצאה בלבד/.test(ti))c="f";if(c!=="k"&&/jaffacinema|cinema\.co\.il|radical\.org\.il\/(calendar\/)?movies/.test(String(u)))c="f";pr=(pr===undefined)?null:pr;or=or||null;const og=orgOf(ti,ve,U);const rad=/רדיקל/.test(ve)||/radical/i.test(U);return {rad,mem:rad?(mem||null):null,id:d+t+ti,d,t,ti,ve,pr,or,c,dg:!!dg,u:U,age:age||null,area:area(ve,u,arguments[15],arguments[16]),img:img||null,tags:arguments[13]||null,aud:arguments[14]||null,src:src(U),org:og.o,muni:og.muni,city:!!og.city,save:(or&&pr!==null&&or>pr)?Math.round((1-pr/or)*100):0}}
 let ev=E.map(r=>mk(...r));
 
 const BEM={"sp": "🏃", "f": "🎬", "w": "🎨", "m": "🎵", "t": "🎭", "s": "🎤", "c": "🖼️", "p": "🪩", "k": "🧸"};
@@ -370,6 +371,7 @@ function match(e,skipDay){
   if(S.dg&&!e.dg)return false;
   if(S.pk&&e.pr===null&&e.mem!=="free")return false;
   if(S.mode==="couple"&&S.cat.length&&!S.cat.includes(e.c))return false;
+  if(e.c==="sp"&&!S.cat.includes("sp"))return false; // ספורט רק כשבוחרים אותו בסינון
   if(S.area.length&&!S.area.includes(e.area))return false;
   if(S.srcf.length&&!S.srcf.some(k=>k==="dgl"?e.dg:k==="venue"?/barby|levontin|tzavta|habima|cameri|hasimta|suzannedellal|radical/.test(e.u):k==="gov"?(/tel-aviv\.gov\.il/.test(e.u)||e.city):k==="cc"?/coing\.co/.test(e.u):k==="st"?/secrettelaviv/.test(e.u):k==="rad"?/רדיקל/.test(e.ve)||/radical/i.test(e.u):/קולנוע יפו/.test(e.ve)||/jaffacinema/.test(e.u)))return false;
   return true;
@@ -460,6 +462,7 @@ function couplePicks(){
   const lim=dO(today);lim.setDate(lim.getDate()+8);const L=lim.toLocaleDateString("sv-SE");
   const out=[];
   ev.forEach(e=>{
+    if(e.c==="sp")return;
     if(e.c==="k"||e.d>L)return;
     if(e.d<today||(e.d===today&&mins(e.t)<mins(nowT)))return;
     if(!(e.pr===0||e.mem==="free"))return;
