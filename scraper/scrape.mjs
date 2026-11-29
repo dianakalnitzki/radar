@@ -176,15 +176,24 @@ async function main() {
   await Promise.all([0, 1, 2, 3].map(async () => { while (queue.length) await lookup(queue.shift()); }));
   // תמונות: לאירועים בלי תמונה – og:image מעמוד האירוע (עד 250 בכל ריצה, 6 במקביל)
   let imgDone = 0;
-  const noImg = Object.keys(days).sort().flatMap((d) => days[d].filter((e) => !e.img && e.u && !e._im)).slice(0, 250);
+  const noImg = Object.keys(days).sort().flatMap((d) => days[d].filter((e) => !e.img && e.u && (!e._im || (e._im > 1 && Date.now() - e._im > 5 * 864e5) || e._im === 1))).slice(0, 250);
   const imgLook = async (e) => {
     const page = await ctx.newPage();
     try {
-      await page.route(/\.(png|jpe?g|webp|gif|css|woff2?|mp4)(\?|$)/i, (r) => r.abort());
+      await page.route(/\.(css|woff2?|mp4)(\?|$)/i, (r) => r.abort());
       await page.goto(e.u, { waitUntil: "domcontentloaded", timeout: 20000 });
-      const s = await page.evaluate(() => { const m = document.querySelector('meta[property="og:image"],meta[name="twitter:image"]'); const v = m && m.content; return v && !/logo|icon|default/i.test(v) ? new URL(v, location.href).href : null; });
+      await page.waitForTimeout(1500);
+      const s = await page.evaluate(() => {
+        const m = document.querySelector('meta[property="og:image"],meta[name="twitter:image"]'); const v = m && m.content;
+        if (v && !/logo|icon|default/i.test(v)) return new URL(v, location.href).href;
+        const ims = [...document.images].filter((i) => (i.naturalWidth || i.width) >= 300 && !/logo|icon|avatar|sprite/i.test(i.src + " " + i.className + " " + (i.alt || "")));
+        ims.sort((x, y) => (y.naturalWidth || y.width) * (y.naturalHeight || y.height) - (x.naturalWidth || x.width) * (x.naturalHeight || x.height));
+        if (ims[0]) return ims[0].currentSrc || ims[0].src;
+        const bg = [...document.querySelectorAll("main *, article *, body > div *")].slice(0, 3000).map((x) => getComputedStyle(x).backgroundImage).find((b) => b && b.startsWith("url(") && !/logo|icon|svg/i.test(b));
+        return bg ? new URL(bg.slice(4, -1).replace(/["']/g, ""), location.href).href : null;
+      });
       if (s) { e.img = s; imgDone++; }
-    } catch (err) {} finally { e._im = 1; await page.close(); }
+    } catch (err) {} finally { e._im = Date.now(); await page.close(); }
   };
   await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { while (noImg.length) await imgLook(noImg.shift()); }));
   report.images = imgDone;

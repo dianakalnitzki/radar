@@ -359,7 +359,8 @@ function extractDetail(opts) {
   let pr = null;
   if (/כניסה חופשית|הכניסה חופשית|ללא תשלום|ללא עלות|כניסה חינם|free entry/i.test(txt)) pr = 0;
   else { const n = [...txt.matchAll(/(?:₪\s?(\d{2,4})|(\d{2,4})(?:\.00)?\s?(?:₪|ש"ח|ש״ח|שח\b|NIS))/g)].map((m) => +(m[1] || m[2])).filter((x) => x >= 15 && x <= 600); if (n.length) pr = Math.min(...n); }
-  const img = meta("og:image") || null;
+  const bigImg = () => { const ims = [...document.images].filter((i) => (i.naturalWidth || i.width || +i.getAttribute("width") || 0) >= 300 && !/logo|icon|avatar|sprite|banner-top|header/i.test(i.src + " " + i.className + " " + (i.alt || ""))); ims.sort((x, y) => (y.naturalWidth || y.width) * (y.naturalHeight || y.height || 1) - (x.naturalWidth || x.width) * (x.naturalHeight || x.height || 1)); const bg = !ims.length ? [...document.querySelectorAll("main *, article *, .content *")].map((x) => getComputedStyle(x).backgroundImage).find((b) => b && b.startsWith("url(") && !/logo|icon/i.test(b)) : null; return ims[0] ? ims[0].currentSrc || ims[0].src : bg ? bg.slice(4, -1).replace(/["']/g, "") : null; };
+  const img = meta("og:image") || meta("twitter:image") || bigImg() || null;
   const ds = (meta("og:description") || meta("description") || "").replace(/\s+/g, " ").trim().slice(0, 220) || null;
   return { ti, dates, pr, img: img && !/logo/i.test(img) ? new URL(img, location.href).href : null, ds };
 }
