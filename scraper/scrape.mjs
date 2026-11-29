@@ -176,7 +176,7 @@ async function main() {
   await Promise.all([0, 1, 2, 3].map(async () => { while (queue.length) await lookup(queue.shift()); }));
   // תמונות: לאירועים בלי תמונה – og:image מעמוד האירוע (עד 250 בכל ריצה, 6 במקביל)
   let imgDone = 0;
-  const noImg = Object.keys(days).sort().flatMap((d) => days[d].filter((e) => !e.img && e.u && (!e._im || (e._im > 1 && Date.now() - e._im > 5 * 864e5) || e._im === 1))).slice(0, 250);
+  const noImg = Object.keys(days).sort().flatMap((d) => days[d].filter((e) => !e.img && e.u && !/tel-aviv\.gov\.il/.test(e.u) && (!e._im || (e._im > 1 && Date.now() - e._im > 5 * 864e5) || e._im === 1))).slice(0, 250);
   const imgLook = async (e) => {
     const page = await ctx.newPage();
     try {
@@ -192,11 +192,17 @@ async function main() {
         const bg = [...document.querySelectorAll("main *, article *, body > div *")].slice(0, 3000).map((x) => getComputedStyle(x).backgroundImage).find((b) => b && b.startsWith("url(") && !/logo|icon|svg/i.test(b));
         return bg ? new URL(bg.slice(4, -1).replace(/["']/g, ""), location.href).href : null;
       });
-      if (s) { e.img = s; imgDone++; }
+      if (s && !/\/hubs\/|communities-images|logo|default/i.test(s)) { e.img = s; imgDone++; }
     } catch (err) {} finally { e._im = Date.now(); await page.close(); }
   };
   await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { while (noImg.length) await imgLook(noImg.shift()); }));
   report.images = imgDone;
+  // תמונה "כללית" (של המקום / הקהילה) שחוזרת על הרבה אירועים שונים – לא קשורה לאירוע, מורידים
+  const byImg = {};
+  for (const arr of Object.values(days)) for (const e of arr) if (e.img) (byImg[e.img] = byImg[e.img] || new Set()).add(norm(e.ti).slice(0, 25));
+  let generic = 0;
+  for (const arr of Object.values(days)) for (const e of arr) if (e.img && (byImg[e.img].size > 3 || /\/hubs\/|communities-images|PublishingImages|designGalleryList/.test(e.img))) { e.img = null; generic++; }
+  report.genericImagesRemoved = generic;
   // קהל יעד מתוך התיאור בעמוד האירוע ("קהל יעד: ילדים בגילאי 4–10 והוריהם", "מיועד ל...")
   let audDone = 0;
   const noAud = Object.keys(days).sort().flatMap((d) => days[d].filter((e) => !(e.aud && e.aud.length) && e.u && !e._au && !/\?show=/.test(e.u))).slice(0, 220);
