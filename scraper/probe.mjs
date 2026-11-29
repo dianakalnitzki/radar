@@ -5,8 +5,9 @@ import { createRequire } from "node:module";
 const { extractCoing } = createRequire(import.meta.url)("./extract.cjs");
 const EXTRACT = (process.env.PROBE_URLS || "").startsWith("coing:");
 const MULTI = (process.env.PROBE_URLS || "").startsWith("multi:");
+const IMGS = (process.env.PROBE_URLS || "").startsWith("imgs:");
 const X = createRequire(import.meta.url)("./extract.cjs");
-const urls = (process.env.PROBE_URLS || "https://coing.co/").replace(/^(coing|multi):/, "").split(",");
+const urls = (process.env.PROBE_URLS || "https://coing.co/").replace(/^(coing|multi|imgs):/, "").split(",");
 const b = await chromium.launch();
 const ctx = await b.newContext({ locale: "he-IL", timezoneId: "Asia/Jerusalem" });
 let out = "";
@@ -19,6 +20,21 @@ for (const u of urls) {
     p.on("response", (r) => { const ct = r.headers()["content-type"] || ""; if (/json/.test(ct)) reqs.push(r.url()); });
     await p.waitForTimeout(8000);
     for (let i = 0; i < 6; i++) { await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(800); }
+    if (IMGS) {
+      await p.setViewportSize({ width: 1400, height: 900 });
+      for (let i = 0; i < 40; i++) { await p.evaluate(() => window.scrollBy(0, 1500)); await p.waitForTimeout(400); }
+      await p.waitForTimeout(4000);
+      const r = await p.evaluate(() => {
+        const tiles = [...document.querySelectorAll(".tile")];
+        const bad = tiles.filter((t) => t.classList.contains("noimg"));
+        const byHost = {}; const samp = {};
+        bad.forEach((t) => { const e = ev.find((x) => x.id === t.dataset.id); const src = e && e.img || "(none)"; const h = src === "(none)" ? "(no img in data) " + (e ? new URL(e.u).host : "") : new URL(src).host; byHost[h] = (byHost[h] || 0) + 1; (samp[h] = samp[h] || []).length < 3 && samp[h].push(src + "  ← " + (e && e.ti)); });
+        const ok = {}; tiles.filter((t) => !t.classList.contains("noimg")).forEach((t) => { const e = ev.find((x) => x.id === t.dataset.id); const h = e && e.img ? new URL(e.img).host : "?"; ok[h] = (ok[h] || 0) + 1; });
+        return { tiles: tiles.length, bad: bad.length, byHost, ok, samp };
+      });
+      out += `\n\n===== ${u}\n${JSON.stringify(r, null, 1)}`;
+      await p.close(); continue;
+    }
     if (MULTI) {
       const ld = await p.evaluate(() => { const r = []; for (const s of document.querySelectorAll('script[type="application/ld+json"]')) { try { const w = (o) => { if (!o || typeof o !== "object") return; if (Array.isArray(o)) return o.forEach(w); const ty = [].concat(o["@type"] || []).join(","); if (/Event/.test(ty)) r.push((o.name || "") + " @" + (o.startDate || "") + " $" + JSON.stringify(o.offers && (o.offers.price ?? o.offers.lowPrice ?? (o.offers[0] && o.offers[0].price)))); Object.values(o).forEach(w); }; w(JSON.parse(s.textContent)); } catch (e) {} } return r; });
       let gen = []; try { gen = await p.evaluate(`(${X.extractGeneric.toString()})({})`); } catch (e) { gen = [{ ti: "ERR " + e.message }]; }
