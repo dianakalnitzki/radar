@@ -1,24 +1,49 @@
 
 
-===== https://dianakalnitzki.github.io/radar/
+===== https://www.coing.co/TLV_Herzl107_liveshow/292330
 {
- "tiles": 569,
- "bad": 5,
- "byHost": {
-  "(no img in data) www.habima.co.il": 5
- },
- "ok": {
-  "org-images.coing.co": 157,
-  "www.tel-aviv.gov.il": 371,
-  "radical.org.il": 13,
-  "www.tzavta.co.il": 1,
-  "s-cameri-pull-zone.b-cdn.net": 22
- },
- "samp": {
-  "(no img in data) www.habima.co.il": [
-   "(none)  ← פריסילה מלכת המדבר",
-   "(none)  ← פריסילה מלכת המדבר",
-   "(none)  ← קזבלן"
-  ]
- }
+ "og": "https://org-images.coing.co/5/hubs/eb8e5ad3283871d9d27b82757d101d31.jpeg",
+ "imgs": [
+  "40x40 si_w https://cdn.userway.org/widgetapp/images/spin_wh.svg",
+  "60x60 ui_w https://cdn.userway.org/widgetapp/images/body_wh.svg",
+  "40x40 si_w https://cdn.userway.org/widgetapp/images/spin_wh.svg",
+  "107x107  https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png",
+  "289x110  https://org-images.coing.co/lgcy/consumer/communities-logos/9317efa474b32e5d427cfd8f41f443fd.png",
+  "594x117 footer-bewith-logo https://www.coing.co/static-icons/beWithLogo.svg",
+  "5760x1362  https://www.coing.co/static-icons/with-cover.png",
+  "512x512  https://www.coing.co/static-icons/calendar/google-calendar.png",
+  "512x512  https://www.coing.co/static-icons/calendar/365-calendar.png",
+  "256x256  https://www.coing.co/static-icons/calendar/apple-calendar.png",
+  "512x512  https://www.coing.co/static-icons/calendar/outlook-calendar.png"
+ ],
+ "bgs": [
+  "url(\"https://org-images.coing.co/5/hubs/eb8e5ad3283871d9d27b82757d101d31.jpeg\")",
+  "url(\"https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png\")",
+  "url(\"https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png\")",
+  "url(\"https://org-images.coing.co/5/hubs/1fb215b5a835863d28cdff428c73dc0a.jpeg\")",
+  "url(\"https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png\")",
+  "url(\"https://org-images.coing.co/5/hubs/1fb215b5a835863d28cdff428c73dc0a.jpeg\")",
+  "url(\"https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png\")",
+  "url(\"https://org-images.coing.co/5/hubs/1fb215b5a835863d28cdff428c73dc0a.jpeg\")",
+  "url(\"https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png\")",
+  "url(\"https://org-images.coing.co/5/hubs/1fb215b5a835863d28cdff428c73dc0a.jpeg\")"
+ ]
+}
+
+===== https://www.coing.co/TLV_Herzl107_liveshow
+{
+ "og": "https://org-images.coing.co/5/hubs/ea4eb60b2b49b33a136515cf96c5b4aa.jpeg",
+ "imgs": [
+  "40x40 si_w https://cdn.userway.org/widgetapp/images/spin_wh.svg",
+  "60x60 ui_w https://cdn.userway.org/widgetapp/images/body_wh.svg",
+  "40x40 si_w https://cdn.userway.org/widgetapp/images/spin_wh.svg",
+  "107x107  https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png",
+  "289x110  https://org-images.coing.co/lgcy/consumer/communities-logos/9317efa474b32e5d427cfd8f41f443fd.png",
+  "594x117 footer-bewith-logo https://www.coing.co/static-icons/beWithLogo.svg",
+  "5760x1362  https://www.coing.co/static-icons/with-cover.png"
+ ],
+ "bgs": [
+  "url(\"https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png\")",
+  "url(\"https://org-images.coing.co/5/hubs/1fb215b5a835863d28cdff428c73dc0a.jpeg\")"
+ ]
 }
