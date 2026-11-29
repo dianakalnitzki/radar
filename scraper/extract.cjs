@@ -3,7 +3,7 @@
 
 /* eslint-disable no-undef */
 function extractGeneric(opts) {
-  const imgOf = (el) => { if (!el) return null; const im = el.querySelector("img"); let s = im && (im.currentSrc || im.getAttribute("data-src") || im.getAttribute("data-lazy-src") || im.src); if (!s) { const bg = [el, ...el.querySelectorAll("*")].map((x) => getComputedStyle(x).backgroundImage).find((b) => b && b.startsWith("url(")); if (bg) s = bg.slice(4, -1).replace(/["']/g, ""); } if (!s || /^data:|logo|icon|avatar|placeholder|\.svg/i.test(s)) return null; try { return new URL(s, location.href).href; } catch (e) { return null; } };
+  const imgOf = (el) => { if (!el) return null; const im = el.querySelector("img"); let s = im && (im.currentSrc || im.getAttribute("data-src") || im.getAttribute("data-lazy-src") || im.src); if (!s) { const bg = [el, ...el.querySelectorAll("*")].map((x) => getComputedStyle(x).backgroundImage).find((b) => b && b.startsWith("url(")); if (bg) s = bg.slice(4, -1).replace(/["']/g, ""); } if (!s || /^data:|logo|icon|avatar|placeholder|\.svg|communities-images|communities-logos/i.test(s)) return null; try { return new URL(s, location.href).href; } catch (e) { return null; } };
   const HEB_MONTHS = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
   const now = new Date();
   const curY = now.getFullYear();
@@ -248,7 +248,7 @@ async function extractTLV() {
 // Coing: עמודי האירועים של המרכזים הקהילתיים של העירייה (www.coing.co/TLV_...).
 // כל אירוע הוא קישור /שם-הקהילה/מספר; בכרטיס: מארגן, כותרת, תגיות, כתובת, DD/MM/YYYY, שעות, מחיר.
 function extractCoing() {
-  const imgOf = (el) => { if (!el) return null; const im = el.querySelector("img"); let s = im && (im.currentSrc || im.getAttribute("data-src") || im.getAttribute("data-lazy-src") || im.src); if (!s) { const bg = [el, ...el.querySelectorAll("*")].map((x) => getComputedStyle(x).backgroundImage).find((b) => b && b.startsWith("url(")); if (bg) s = bg.slice(4, -1).replace(/["']/g, ""); } if (!s || /^data:|logo|icon|avatar|placeholder|\.svg/i.test(s)) return null; try { return new URL(s, location.href).href; } catch (e) { return null; } };
+  const imgOf = (el) => { if (!el) return null; const im = el.querySelector("img"); let s = im && (im.currentSrc || im.getAttribute("data-src") || im.getAttribute("data-lazy-src") || im.src); if (!s) { const bg = [el, ...el.querySelectorAll("*")].map((x) => getComputedStyle(x).backgroundImage).find((b) => b && b.startsWith("url(")); if (bg) s = bg.slice(4, -1).replace(/["']/g, ""); } if (!s || /^data:|logo|icon|avatar|placeholder|\.svg|communities-images|communities-logos/i.test(s)) return null; try { return new URL(s, location.href).href; } catch (e) { return null; } };
   const pad = (n) => String(n).padStart(2, "0");
   const out = [], seen = new Set();
   const groups = [...new Set([...document.querySelectorAll("a[href]")].map((a) => a.href.replace(/[?#].*/, ""))

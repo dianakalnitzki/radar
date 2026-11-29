@@ -717,7 +717,7 @@ render();
       if(o.ds||o.lg||o.dur)DESC[o.u]=Object.assign({},DESC[o.u]||{},{u:o.u,ds:o.ds||(DESC[o.u]||{}).ds,lg:o.lg||(DESC[o.u]||{}).lg,dur:o.dur||(DESC[o.u]||{}).dur});
       fresh.push(mk(d,o.t,o.ti,o.ve||"",o.pr??null,o.or??null,o.c||"c",o.dg,o.u||"https://radartlv.co.il/",o.age,o.mem,o.img,o.ds,o.tags,o.aud,o.x,o.y,o.audtxt));
     })});
-    {const by={};fresh.forEach(e=>{if(e.img)(by[e.img]=by[e.img]||new Set()).add(e.ti.slice(0,25))});fresh.forEach(e=>{if(e.img&&!/coing\.co/.test(e.img)&&(by[e.img].size>3||/PublishingImages|designGalleryList/.test(e.img)))e.img=null})}
+    {const by={};fresh.forEach(e=>{if(e.img)(by[e.img]=by[e.img]||new Set()).add(e.ti.slice(0,25))});fresh.forEach(e=>{if(e.img&&/communities-(images|logos)/.test(e.img))e.img=null});fresh.forEach(e=>{if(e.img&&!/coing\.co/.test(e.img)&&(by[e.img].size>3||/PublishingImages|designGalleryList/.test(e.img)))e.img=null})}
     {const tm={};fresh.forEach(e=>{if(e.img&&!tm[e.ti])tm[e.ti]=e.img});fresh.forEach(e=>{if(!e.img&&tm[e.ti])e.img=tm[e.ti]})}
     if(fresh.length){ev=fresh;render()}
     if(j.updated)$("upd").innerHTML="עודכן "+esc(j.updated)+"<br>ישירות מהעירייה, דיגיתל, מרכזים קהילתיים ומקומות בעיר";

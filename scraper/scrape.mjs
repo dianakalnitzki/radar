@@ -201,7 +201,7 @@ async function main() {
   const byImg = {};
   for (const arr of Object.values(days)) for (const e of arr) if (e.img) (byImg[e.img] = byImg[e.img] || new Set()).add(norm(e.ti).slice(0, 25));
   let generic = 0;
-  for (const arr of Object.values(days)) for (const e of arr) if (e.img && !/coing\.co/.test(e.img) && (byImg[e.img].size > 3 || /PublishingImages|designGalleryList/.test(e.img))) { e.img = null; generic++; }
+  for (const arr of Object.values(days)) for (const e of arr) if (e.img && /communities-(images|logos)/.test(e.img)) { e.img = null; generic++; } else if (e.img && !/coing\.co/.test(e.img) && (byImg[e.img].size > 3 || /PublishingImages|designGalleryList/.test(e.img))) { e.img = null; generic++; }
   report.genericImagesRemoved = generic;
   // קהל יעד מתוך התיאור בעמוד האירוע ("קהל יעד: ילדים בגילאי 4–10 והוריהם", "מיועד ל...")
   let audDone = 0;
