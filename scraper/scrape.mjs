@@ -148,7 +148,7 @@ async function main() {
     if (i < 0) { arr.push(o); continue; }
     const keep = better(o, arr[i]);
     const other = keep === o ? arr[i] : o;
-    arr[i] = { ...keep, ve: keep.src === "direct" && /\d$/.test(keep.ve || "") && other.ve && !/\d$/.test(other.ve) ? other.ve : keep.ve, pr: keep.pr ?? other.pr ?? null, dg: keep.dg || other.dg, ds: keep.ds || other.ds || null, lg: keep.lg || other.lg, dur: keep.dur || other.dur, mem: keep.mem || other.mem || null, age: keep.age || other.age || null, img: keep.img || other.img || null, tags: keep.tags || other.tags, aud: keep.aud || other.aud };
+    arr[i] = { ...keep, ve: keep.src === "direct" && /\d$/.test(keep.ve || "") && other.ve && !/\d$/.test(other.ve) ? other.ve : keep.ve, pr: keep.pr ?? other.pr ?? null, dg: keep.dg || other.dg, ds: keep.ds || other.ds || null, lg: keep.lg || other.lg, dur: keep.dur || other.dur, mem: keep.mem || other.mem || null, age: keep.age || other.age || null, img: keep.img || other.img || null, tags: keep.tags || other.tags, aud: keep.aud || other.aud, x: keep.x || other.x, y: keep.y || other.y };
   }
   for (const d of Object.keys(days)) days[d].sort((a, b) => a.t.localeCompare(b.t));
 

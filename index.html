@@ -171,6 +171,50 @@ body.kids .cell.in{background:#cfe8e1}
 .toast.on{transform:translateX(-50%) translateY(0)}
 footer{margin-top:30px;font-size:12px;color:var(--muted);line-height:1.6}
 footer a{color:var(--muted)}
+
+/* grid tiles */
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#list>.day,#list>.empty{grid-column:1/-1}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(60,40,20,.12)}
+.t-img{position:relative;aspect-ratio:1/1;background:linear-gradient(120deg,#ffe3d6,#e6ecff);overflow:hidden}
+.tile.noimg .t-img{aspect-ratio:2/1}
+.t-img img{width:100%;height:100%;object-fit:cover;display:block}
+.t-img.c-f{background:linear-gradient(120deg,#e3e7ff,#f3e6ff)}.t-img.c-m{background:linear-gradient(120deg,#ffe9d1,#ffd9e6)}.t-img.c-w{background:linear-gradient(120deg,#dff6ea,#fff3cf)}.t-img.c-k{background:linear-gradient(120deg,#fff1c9,#d9f3ff)}.t-img.c-sp{background:linear-gradient(120deg,#d8f5e4,#d9ecff)}.t-img.c-t{background:linear-gradient(120deg,#ffe0e0,#efe3ff)}
+.t-em{position:absolute;bottom:7px;right:8px;font-size:15px;background:rgba(255,255,255,.9);border-radius:9px;padding:1px 6px}
+.tile.noimg .t-em{bottom:auto;top:50%;right:50%;transform:translate(50%,-50%);font-size:30px;background:none}
+.t-pr{position:absolute;top:7px;left:7px;font-size:12px;font-weight:700;background:rgba(255,255,255,.94);border-radius:9px;padding:2px 7px}
+.t-pr.free{background:#2fbf8f;color:#fff}
+.t-fav{position:absolute;top:6px;right:7px;font-size:15px}.t-dg{position:absolute;bottom:7px;left:8px;font-size:14px;background:rgba(255,255,255,.9);border-radius:9px;padding:1px 5px}
+.t-b{padding:8px 10px 11px}
+.t-time{font-size:12px;font-weight:700;color:var(--main,#e8613c)}
+.t-ti{font-weight:600;font-size:14px;line-height:1.3;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.t-ve{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* popup */
+.evm{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.evm[hidden]{display:none!important}
+.evm-bg{position:absolute;inset:0;background:rgba(30,20,10,.45)}
+.evm-box{position:relative;background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;animation:up .22s ease}
+.evm-box .ev{margin:0;border:0;border-radius:0}
+.evm-box .ev .ev-d{display:block}.evm-box .ev .ban{height:220px}
+.evm-x{position:absolute;top:10px;left:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:16px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+body.noscroll{overflow:hidden}
+/* help + wizard */
+.helpbtn{display:block;width:100%;margin:10px 0 2px;border:0;border-radius:16px;padding:12px 14px;background:linear-gradient(120deg,#ffe3d6,#e9e4ff);font:inherit;font-size:14px;color:var(--ink,#2b2340);cursor:pointer;text-align:center}
+.helpbtn b{color:var(--main,#e8613c)}
+.wiz-box{padding:26px 20px 22px}
+.wz-dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}.wz-dots i{width:26px;height:5px;border-radius:3px;background:#eee}.wz-dots i.on{background:var(--main,#e8613c)}
+.wz-q{font-size:22px;font-weight:800;text-align:center}.wz-sub{text-align:center;color:var(--muted);font-size:13px;margin-top:4px}
+.wz-o{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 22px}
+.wz-c{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:inherit;font-size:15px;cursor:pointer}
+.wz-c.on{background:var(--main,#e8613c);border-color:var(--main,#e8613c);color:#fff;font-weight:600}
+.wz-nav{display:flex;justify-content:space-between;align-items:center}
+.wz-next{border:0;background:var(--ink,#2b2340);color:#fff;border-radius:14px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer}
+.wz-back{border:0;background:none;color:var(--muted);font:inherit;cursor:pointer}
+/* desktop */
+@media(min-width:700px){#list{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.evm{align-items:center}.evm-box{border-radius:22px}.sheet{max-width:640px;margin:0 auto}}
+@media(min-width:1000px){.wrap{max-width:1180px}.t-ti{font-size:15px}.helpbtn{max-width:560px;margin:12px auto 2px}}
 </style>
 </head>
 <body>
@@ -183,6 +227,7 @@ footer a{color:var(--muted)}
     <button id="m-couple">💑 שנינו</button>
     <button id="m-kids">🧒 נינה</button>
   </div>
+  <button class="helpbtn" id="help">✨ צריכים עזרה למצוא משהו? <b>בואו נשאל כמה שאלות</b></button>
 
   <div class="bar" id="bar">
     <div class="row">
@@ -196,8 +241,10 @@ footer a{color:var(--muted)}
   <div class="summary"><span id="count"></span><button id="reset" hidden>ניקוי סינון</button></div>
   <div id="list"></div>
 
+  <div class="evm" id="evm" hidden><div class="evm-bg" id="evm-bg"></div><div class="evm-box"><button class="evm-x" id="evm-x" aria-label="סגירה">✕</button><div id="evm-c"></div></div></div>
+  <div class="evm" id="wiz" hidden><div class="evm-bg" id="wiz-bg"></div><div class="evm-box wiz-box"><button class="evm-x" id="wiz-x" aria-label="סגירה">✕</button><div id="wiz-c"></div></div></div>
   <footer>
-    האירועים נאספים אוטומטית כל בוקר מ־<a href="https://radartlv.co.il/" target="_blank" rel="noopener">radartlv.co.il</a>, בית רדיקל וקולנוע יפו.
+    האירועים נאספים אוטומטית כל בוקר ישירות מאתר עיריית תל אביב, הטבות דיגיתל, המרכזים הקהילתיים, בית רדיקל, ותיאטראות ומועדונים בעיר.
     מחירי דיגיתל מוצגים במחיר ההטבה. לפני שיוצאים כדאי לוודא שעה, מחיר וזמינות אצל המארגן.
   </footer>
 </div>
@@ -240,11 +287,12 @@ function src(u){try{const h=new URL(u).hostname.replace(/^www\./,"");
 
 // אזורים לפי מקום
 const AREAS=[
+ ["מזרח",["יד אליהו","ביצרון","היכל מנורה","נחלת יצחק","רמת הטייסים","התקווה"]],
  ["נמל ת״א",["נמל תל אביב","מון צ'יילד","האנגר 17","ספוט הוסטל"]],
- ["יפו",["קולנוע יפו","יפו","צ'רלס קלור","אלמינא","דוואי","אורי גלר"]],
- ["דרום / פלורנטין",["פלורנטין","תמונע","קריית המלאכה","המרץ 2","גגרין","כיכר גבעון","בית רדיקל","רדיקל"]],
+ ["יפו",["תיאטרון גשר","הסימטה","נמל יפו","קולנוע יפו","יפו","צ'רלס קלור","אלמינא","דוואי","אורי גלר"]],
+ ["דרום / פלורנטין",["בארבי","סוזן דלל","נווה צדק","שפירא","כוסאר","נווה שאנן","פלורנטין","תמונע","קריית המלאכה","המרץ 2","גגרין","כיכר גבעון","בית רדיקל","רדיקל"]],
  ["צפון",["אוניברסיטת תל אביב","מוזיאון ארץ ישראל","בית החייל","קאנטרי ארלוזורוב","מרכז ענב"]],
- ["מרכז",["הבימה","קאמרי","צוותא","מוזיאון תל אביב","בית ציוני אמריקה","היכל התרבות","האופרה","בית ליסין","סינמטק","בית ביאליק","כיכר ביאליק","בית ליבלינג","דיזנגוף","גוטמן","בר גיורא","אוזן בר","סטנדאפ פקטורי","קומדי בר","שלוותה","המרכז הגאה","גשר","סוזן דלל","מנדל","מצפור","לבונטין","גינת דובנוב","שבלול","הוואנה","רפי","פאי","חוף גורדון","ניקו ניתאי","בר קאלאס","קאלאס","גינת סמדר","אריק איינשטיין","שניצר","מרכז המוסיקה","טברסקי","המכון הצרפתי"]],
+ ["מרכז",["לבונטין","בית רומנו","הבימה","קאמרי","צוותא","מוזיאון תל אביב","בית ציוני אמריקה","היכל התרבות","האופרה","בית ליסין","סינמטק","בית ביאליק","כיכר ביאליק","בית ליבלינג","דיזנגוף","גוטמן","בר גיורא","אוזן בר","סטנדאפ פקטורי","קומדי בר","שלוותה","המרכז הגאה","גשר","סוזן דלל","מנדל","מצפור","לבונטין","גינת דובנוב","שבלול","הוואנה","רפי","פאי","חוף גורדון","ניקו ניתאי","בר קאלאס","קאלאס","גינת סמדר","אריק איינשטיין","שניצר","מרכז המוסיקה","טברסקי","המכון הצרפתי"]],
 ];
 const ORGS=[["קאמרי","התיאטרון הקאמרי"],["הבימה","תיאטרון הבימה"],["בית ליסין","תיאטרון בית ליסין"],["גשר","תיאטרון גשר"],["תמונע","תיאטרון תמונע"],["צוותא","צוותא"],["סוזן דלל","מרכז סוזן דלל"],["אריסון","מרכז סוזן דלל"],["דוהל","מרכז סוזן דלל"],["רקנאטי","מוזיאון תל אביב לאמנות"],["קאופמן","מוזיאון תל אביב לאמנות"],["מוזיאון תל אביב","מוזיאון תל אביב לאמנות"],["מוזיאון תל-אביב","מוזיאון תל אביב לאמנות"],["מוזיאון ארץ ישראל","מוזיאון ארץ ישראל (מוז״א)"],["סינמטק","סינמטק תל אביב"],["אופרה","האופרה הישראלית"],["הבארבי","מועדון הבארבי"],["שבלול","מועדון שבלול"],["אוזן בר","אוזן בר"],["סטנדאפ פקטורי","סטנדאפ פקטורי"],["קומדי בר","קומדי בר"],["קאמל","קאמל קומדי קלאב"],["היכל התרבות","היכל התרבות"],["בית ציוני אמריקה","בית ציוני אמריקה"],["בית החייל","בית החייל"],["גוטמן","מוזיאון נחום גוטמן"],["אלמינא","תיאטרון אלמינא"],["דוואי","תיאטרון דוואי"],["מרכז ענב","מרכז ענב לתרבות"],["בית ביאליק","בית ביאליק (עיריית ת״א)"],["בית ליבלינג","בית ליבלינג (עיריית ת״א)"],["מנדל","מרכז תרבות מנדל"],["היכל מנורה","היכל מנורה מבטחים"],["לבונטין","לבונטין 7"],["המרץ 2","המרץ 2"],["גריי","גריי תל אביב"],["שלוותה","שלוותה"],["מון צ'יילד","מון צ'יילד"],["האומן 17","האומן 17"],["בית רדיקל","בית רדיקל"],["רדיקל","בית רדיקל"],["קולנוע יפו","קולנוע יפו"]];
 const MUNI=/מרכז קהילתי|מרכז הקהילה|גינת|קאנטרי|נמל יפו|כיכר|טיילת|ספריית|מרכז גונדה|לאורך|בניין העירייה|תיפת חלב|מרכז בועז|מועדון|מרכז רייך|פלורנטין 24/;
@@ -257,18 +305,23 @@ function orgOf(ti,ve,u){
   return {o:ve,muni:false};
 }
 let DESC={};DESC_SEED.forEach(i=>DESC[i.u]=i);
-function area(v){for(const [a,ks] of AREAS) if(ks.some(k=>v.includes(k)))return a;return ""}
+const COING_AREA=[[/NeveOfer|Yefet|Jaffa|Yafo|Ajami/i,"יפו"],[/Shapira|Southeast|Kossar|hamishlama|mazeh9|NTZ|Wallenberg|BeitKamhi|Herzl107|vardiel/i,"דרום / פלורנטין"],[/Eliyahu|Hashmonaim|HaKeshet|BatZion/i,"מזרח"],[/North|Zahala|Zukey|ZukeyAviv|TelBaruch|NaotAfeka|NeotAfeka|HadarAfeka|NeveSharet|Bney_Brit|BeitTami|BeitMiriam|DganiScience/i,"צפון"],[/Magid|Arlozorov|Monti|Young|BetFrankfurt|BeitHashidur/i,"מרכז"]];
+function areaXY(x,y){x=+x;y=+y;if(!x||!y)return "";
+  if(x<100){const lon=x>y?x:y,lat=x>y?y:x; if(lat>32.097)return "צפון"; if(lat<32.056&&lon<34.770)return "יפו"; if(lon>34.795&&lat<32.097)return "מזרח"; if(lat<32.064)return "דרום / פלורנטין"; return "מרכז";}
+  if(y>667800)return "צפון"; if(y<662000&&x<178800)return "יפו"; if(x>181600)return "מזרח"; if(y<663400)return "דרום / פלורנטין"; return "מרכז";}
+function area(v,u,x,y){const a=areaXY(x,y);if(a)return a;for(const [n,ks] of AREAS) if(ks.some(k=>v.includes(k)))return n;for(const [re,n] of COING_AREA) if(u&&/coing\.co/.test(u)&&re.test(u))return n;return ""}
 
 const FILM=/הקרנ|סרט|קולנוע|סינמה|סינמטק|טרום בכורה|cinema|film|screening|דוקאביב/i;
 const KID=/הורה וילד|קטנטנים והורים|אימהות ובנות|אמהות ובנות|אמא ובת|אבא ובת|אמא ובן|אבא ובן|גן חובה|כיתה [א-ו]\b|כיתות [א-ו]|פסטיגל|פסטיבל חנוכה|קידס|kids market|רביעי של יצירה|חנוכי|עששית|פינה בגינה|סביבון|סופגני|ילדים|לילדים|הצגת ילדים|הצגה לילדים|שעת סיפור|לכל המשפחה|למשפחות|משפחתי|גיל הרך|פעוט|קטנטנים|הורה וילד|הורים וילדים|להורה|ג.ימבורי|משחקי?יה|תיאטרון בובות|בובנאות|מדובב|לגילאי|לגילי|גילאי \d|מגיל [2-9]\b|kids|family|children|חנוכה לילדים|קייטנ|ספריית ילדים|הצגת חנוכה|הפעלה/i;
-const JUNK=/הורות|להורים|סדנת הורים|מפגש הורים|הורי אשכול|הורי |לימודי הורים|הדרכת הורים|60\+|גמלא|אזרח הוותיק|אזרחים ותיקים|לוותיקים|לבני נוער|\(נוער\)|לנוער|נוער |1418|דיגיתל נגיש|צרכים מיוחדים|ייעוץ|הדרכה וייעוץ|תינוק|הנקה|הריון|לאחר לידה|אחרי לידה|גיל המעבר|פילאטיס|יוגה|אימון|פונקציונלי|פלור בר|בלט קלאסי|פלדנקרייז|מתיחות|stretch|גלישת גלים|כניסה יומית|שיעור תנועה|שיעור נסיון|שיעור ניסיון|עם הבייבי|חל"ד|אודישנים|כיתת אמן|השתלמות|ליווי התפתחותי|הרשמה ל/i;
+const JUNK=/זחילה|בייבי|baby|תינוקות|לידה עד|גיל לידה|הורות|להורים|סדנת הורים|מפגש הורים|הורי אשכול|הורי |לימודי הורים|הדרכת הורים|60\+|גמלא|אזרח הוותיק|אזרחים ותיקים|לוותיקים|לבני נוער|\(נוער\)|לנוער|נוער |1418|דיגיתל נגיש|צרכים מיוחדים|ייעוץ|הדרכה וייעוץ|תינוק|הנקה|הריון|לאחר לידה|אחרי לידה|גיל המעבר|עם הבייבי|חל"ד|אודישנים|כיתת אמן|השתלמות|ליווי התפתחותי|הרשמה ל/i;
+const SPORT=/פילאטיס|יוגה|אימון|פונקציונלי|פלור בר|פלדנקרייז|מתיחות|stretch|גלישה|קליסטניקס|ריצה|הליכה נורדית|זומבה|ערסלים|טניס|פיקלבול|כדורעף|כדורגל|כדורסל|שחייה|שחיה|רכיבה|אופניים|קרוספיט|ספורט|כושר|התעמלות|טאי צ.י|צ.י קונג|אקרו|קפוארה|בוקס|אגרוף|לחימה|קראטה|ג.ודו|טיפוס|סאפ|חתירה|שייט/i;
 const NOTKID=/18\+|למבוגרים|מבוגרים בלבד|סטנדאפ|ערב |מסיבת|בר |אלכוהול|הרצאה/;
-function mk(d,t,ti,ve,pr,or,c,dg,u,age,mem,img,ds){const U=url(u);if(c!=="k"&&!NOTKID.test(ti)&&(KID.test(ti+" "+ve+" "+(ds||""))||(c==="t"&&[5,6].includes(new Date(d+"T12:00").getDay())&&t<"13:30")||(age&&/^\d/.test(age)&&parseInt(age)<12)))c="k";if((c==="c"||c==="t"||c==="m")&&/סדנ|workshop/i.test(ti))c="w";if((c==="c"||c==="t")&&FILM.test(ti+" "+ve)&&!/תערוכ|הרצאה בלבד/.test(ti))c="f";if(c!=="k"&&/jaffacinema|cinema\.co\.il|radical\.org\.il\/(calendar\/)?movies/.test(String(u)))c="f";pr=(pr===undefined)?null:pr;or=or||null;const og=orgOf(ti,ve,U);const rad=/רדיקל/.test(ve)||/radical/i.test(U);return {rad,mem:rad?(mem||null):null,id:d+t+ti,d,t,ti,ve,pr,or,c,dg:!!dg,u:U,age:age||null,area:area(ve),img:img||null,tags:arguments[13]||null,aud:arguments[14]||null,src:src(U),org:og.o,muni:og.muni,city:!!og.city,save:(or&&pr!==null&&or>pr)?Math.round((1-pr/or)*100):0}}
+function mk(d,t,ti,ve,pr,or,c,dg,u,age,mem,img,ds){const U=url(u);if(c!=="k"&&(SPORT.test(ti)||(arguments[13]&&arguments[13].includes("ספורט")&&!/מופע|הצגה|הופעה/.test(ti))))c="sp";if(c!=="k"&&!NOTKID.test(ti)&&(KID.test(ti+" "+ve+" "+(ds||""))||(c==="t"&&[5,6].includes(new Date(d+"T12:00").getDay())&&t<"13:30")||(age&&/^\d/.test(age)&&parseInt(age)<12)))c="k";if((c==="c"||c==="t"||c==="m")&&/סדנ|workshop/i.test(ti))c="w";if((c==="c"||c==="t")&&FILM.test(ti+" "+ve)&&!/תערוכ|הרצאה בלבד/.test(ti))c="f";if(c!=="k"&&/jaffacinema|cinema\.co\.il|radical\.org\.il\/(calendar\/)?movies/.test(String(u)))c="f";pr=(pr===undefined)?null:pr;or=or||null;const og=orgOf(ti,ve,U);const rad=/רדיקל/.test(ve)||/radical/i.test(U);return {rad,mem:rad?(mem||null):null,id:d+t+ti,d,t,ti,ve,pr,or,c,dg:!!dg,u:U,age:age||null,area:area(ve,u,arguments[15],arguments[16]),img:img||null,tags:arguments[13]||null,aud:arguments[14]||null,src:src(U),org:og.o,muni:og.muni,city:!!og.city,save:(or&&pr!==null&&or>pr)?Math.round((1-pr/or)*100):0}}
 let ev=E.map(r=>mk(...r));
 
-const BEM={"f": "🎬", "w": "🎨", "m": "🎵", "t": "🎭", "s": "🎤", "c": "🖼️", "p": "🪩", "k": "🧸"};
+const BEM={"sp": "🏃", "f": "🎬", "w": "🎨", "m": "🎵", "t": "🎭", "s": "🎤", "c": "🖼️", "p": "🪩", "k": "🧸"};
 const DAYS=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
-const CATS={f:"🎬 קולנוע",w:"🎨 סדנאות",m:"🎵 מוזיקה",t:"🎭 תיאטרון",s:"🎤 סטנדאפ",c:"🖼️ תרבות וסיורים",p:"🪩 מסיבות"};
+const CATS={f:"🎬 קולנוע",w:"🎨 סדנאות",sp:"🏃 ספורט ותנועה",m:"🎵 מוזיקה",t:"🎭 תיאטרון",s:"🎤 סטנדאפ",c:"🖼️ תרבות וסיורים",p:"🪩 מסיבות"};
 const TIMES={morning:["☀️ בוקר",0,12],noon:["🌤️ צהריים",12,17],eve:["🌆 ערב",17,21],night:["🌙 לילה",21,30]};
 const PRICES={all:"הכל",free:"חינם בלבד",p50:"עד 50 ₪",p100:"עד 100 ₪"};
 
@@ -448,10 +501,7 @@ function renderDeals(){
     <button class="deal pick" data-go="${esc(e.id)}"><span class="why">${esc(why)}</span>
     <div class="dt">${dayName(e.d)} ${fmt(e.d)} · ${e.t}</div><div class="tt">${esc(e.ti)}</div>
     <div class="vv">${esc(e.ve)}${e.area?" · "+e.area:""}</div></button>`).join("")}</div>`;
-  w.querySelectorAll(".deal").forEach(b=>b.onclick=()=>{OPEN=b.dataset.go;let el=null;
-    const go=()=>{renderList();el=document.querySelector(`[data-id="${CSS.escape(OPEN)}"]`)};go();
-    if(!el){S={mode:S.mode,q:"",...JSON.parse(JSON.stringify(DEF))};S.price="all";render(true);el=document.querySelector(`[data-id="${CSS.escape(OPEN)}"]`)}
-    if(el)el.scrollIntoView({behavior:"smooth",block:"center"})});
+  w.querySelectorAll(".deal").forEach(b=>b.onclick=()=>openEv(b.dataset.go));
 }
 
 function priceHTML(e){
@@ -471,13 +521,11 @@ function renderList(){
   const byDay={};L.forEach(e=>(byDay[e.d]=byDay[e.d]||[]).push(e));
   box.innerHTML=Object.entries(byDay).map(([d,arr])=>`
     <div class="day"><b>${dayName(d)}</b><span>${DAYS[dO(d).getDay()]===dayName(d)?"":DAYS[dO(d).getDay()]+" · "}${fmt(d)}</span><i>${arr.length} אירועים</i></div>
-    ${arr.map(card).join("")}`).join("");
-  box.querySelectorAll(".ev-h,.ban").forEach(h=>h.onclick=()=>{const id=h.parentElement.dataset.id;OPEN=OPEN===id?null:id;renderList()});
-  box.querySelectorAll("[data-fav]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();const id=b.dataset.fav;FAV.has(id)?(FAV.delete(id),toast("הוסר מהשמורים")):(FAV.add(id),toast("נשמר ❤️"));save();renderList()});
-  box.querySelectorAll("[data-share]").forEach(b=>b.onclick=()=>share(ev.find(x=>x.id===b.dataset.share)));
+    ${arr.map(tile).join("")}`).join("");
+  box.querySelectorAll(".tile").forEach(h=>h.onclick=()=>openEv(h.dataset.id));
 }
 const TYPES=[[/מיני אופרה|אופרה לילדים/,"מיני־אופרה לילדים"],[/שעת סיפור|שעות סיפור/,"שעת סיפור לילדים"],[/מדובב/,"סרט ילדים מדובב"],[/סטודיו לילדים|סופרסטודיו|סדנ/,"סדנה"],[/פעילות משפחתית|לכל המשפחה|פעילות לכל/,"פעילות לכל המשפחה"],[/סיור/,"סיור מודרך"],[/הקרנה|טרום בכורה|סינמה/,"הקרנת סרט"],[/הרצאה|ד"ר|פרופ'|כנס|מפגש ספרותי|השקת הספר|השקת ספר/,"הרצאה / מפגש"],[/פתיחת תערוכה|תערוכה/,"תערוכה"],[/במה פתוחה|open mic/i,"ערב במה פתוחה"],[/מרתון/,"מרתון סטנדאפ"],[/שוק|יריד/,"שוק / יריד"],[/מחווה|tribute/i,"מופע מחווה"],[/מחזמר/,"מחזמר"],[/להקת המחול|מחול|dance/i,"מופע מחול"],[/קונצרט|תזמורת|הסדרה הקאמרית|כיתת אמן/,"קונצרט"],[/מדיטציי|יוגה/,"סדנת גוף ונפש"],[/הרקדה/,"הרקדה פתוחה"]];
-const CTYPE={f:"הקרנת סרט",w:"סדנה",t:"הצגה",m:"הופעה",s:"מופע סטנדאפ",c:"אירוע תרבות",p:"מסיבה",k:"הצגה לילדים"};
+const CTYPE={f:"הקרנת סרט",w:"סדנה",sp:"פעילות ספורט ותנועה",t:"הצגה",m:"הופעה",s:"מופע סטנדאפ",c:"אירוע תרבות",p:"מסיבה",k:"הצגה לילדים"};
 function typeOf(e){for(const [r,n] of TYPES) if(r.test(e.ti))return n;return CTYPE[e.c]||"אירוע"}
 function bIn(v){return "ב"+(/^ה[^ ]/.test(v)&&!/^הבימה/.test(v)?v.slice(1):v)}
 function inOrg(e){return e.city?"של עיריית תל אביב־יפו":e.org===e.ve?bIn(e.ve):"של "+e.org}
@@ -500,6 +548,22 @@ function autoLong(e){
   if(e.age)p.push(`מתאים לגילאי ${e.age}.`);
   return p.join(" ");
 }
+function tile(e){
+  const f=FAV.has(e.id);
+  const pr=e.mem==="free"?"חינם במנוי":e.pr===0?"חינם":e.pr!==null?e.pr+" ₪":"";
+  return `<div class="tile${e.img?"":" noimg"}" data-id="${esc(e.id)}" role="button" tabindex="0">
+   <div class="t-img c-${e.c}">${e.img?`<img loading="lazy" decoding="async" src="${esc(e.img)}" alt="" onerror="this.parentNode.parentNode.classList.add('noimg');this.remove()">`:""}<span class="t-em">${BEM[e.c]||"✨"}</span>
+     ${pr?`<span class="t-pr${e.pr===0||e.mem==="free"?" free":""}">${pr}</span>`:""}${f?'<span class="t-fav">❤️</span>':""}${e.dg?'<span class="t-dg">💜</span>':""}</div>
+   <div class="t-b"><div class="t-time">${e.t} · ${tod(e.t)}</div><div class="t-ti">${esc(e.ti)}</div><div class="t-ve">${esc(e.ve.split(" · ")[0])}${e.area?" · "+e.area:""}</div></div>
+  </div>`;
+}
+function openEv(id){
+  const e=ev.find(x=>x.id===id);if(!e)return;OPEN=id;
+  const c=$("evm-c");c.innerHTML=card(e);$("evm").hidden=false;document.body.classList.add("noscroll");
+  c.querySelectorAll("[data-fav]").forEach(b=>b.onclick=x=>{x.stopPropagation();FAV.has(id)?(FAV.delete(id),toast("הוסר מהשמורים")):(FAV.add(id),toast("נשמר ❤️"));save();openEv(id);renderList()});
+  c.querySelectorAll("[data-share]").forEach(b=>b.onclick=()=>share(e));
+}
+function closeEv(){OPEN=null;$("evm").hidden=true;document.body.classList.remove("noscroll")}
 function card(e){
   const o=OPEN===e.id, f=FAV.has(e.id);
   const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(e.ve+" תל אביב");
@@ -555,6 +619,47 @@ async function share(e){
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),1800)}
 
 function resetAll(){const m=S.mode;S={mode:m,q:"",...JSON.parse(JSON.stringify(DEF))};$("q").value="";save();render(true)}
+
+/* ===== שאלון "צריכים עזרה?" ===== */
+let W=null;
+function wizSteps(){
+  const kids=W.mode==="kids";
+  const st=[
+   {k:"mode",q:"למי מחפשים?",one:true,o:[["couple","💑 לשנינו"],["kids","🧒 לדן ונינה"]]},
+   {k:"day",q:"מתי?",one:true,o:[["today","היום"],["tonight","הערב"],["tomorrow","מחר"],["weekend","בסופ״ש הקרוב"],["week","בשבוע הקרוב"],["all","לא משנה"]]},
+  ];
+  if(!kids)st.push({k:"cat",q:"מה בא לכם?",sub:"אפשר לבחור כמה",o:Object.entries(CATS)});
+  st.push({k:"time",q:"באיזה חלק של היום?",sub:"אפשר לבחור כמה",o:Object.entries(TIMES).map(([k,v])=>[k,v[0]])});
+  st.push({k:"price",q:"כמה בא לכם לשלם?",one:true,o:[["free","רק חינם (או במנוי)"],["p50","עד 50 ₪"],["p100","עד 100 ₪"],["all","לא משנה"]]});
+  st.push({k:"area",q:"באיזה אזור?",sub:"אפשר לבחור כמה, או לדלג",o:AREAS.map(a=>[a[0],a[0]])});
+  return st;
+}
+function openWiz(){W={i:0,mode:S.mode,day:"all",cat:[],time:[],price:"all",area:[]};$("wiz").hidden=false;document.body.classList.add("noscroll");renderWiz()}
+function closeWiz(){$("wiz").hidden=true;document.body.classList.remove("noscroll")}
+function renderWiz(){
+  const st=wizSteps(),s=st[W.i],last=W.i===st.length-1;
+  const sel=(k)=>s.one?W[s.k]===k:W[s.k].includes(k);
+  $("wiz-c").innerHTML=`<div class="wz-dots">${st.map((_,i)=>`<i class="${i<=W.i?"on":""}"></i>`).join("")}</div>
+   <div class="wz-q">${s.q}</div>${s.sub?`<div class="wz-sub">${s.sub}</div>`:""}
+   <div class="wz-o">${s.o.map(([k,l])=>`<button class="wz-c${sel(k)?" on":""}" data-k="${esc(k)}">${l}</button>`).join("")}</div>
+   <div class="wz-nav">${W.i?'<button class="wz-back" id="wz-back">→ חזרה</button>':"<span></span>"}<button class="wz-next" id="wz-next">${last?"🔎 תראו לי":"הבא ←"}</button></div>`;
+  $("wiz-c").querySelectorAll(".wz-c").forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(s.one){W[s.k]=k;if(!last){W.i++;}renderWiz();return}
+    const a=W[s.k];a.includes(k)?a.splice(a.indexOf(k),1):a.push(k);renderWiz()});
+  $("wz-next").onclick=()=>{if(last)applyWiz();else{W.i++;renderWiz()}};
+  if($("wz-back"))$("wz-back").onclick=()=>{W.i--;renderWiz()};
+}
+function applyWiz(){
+  S={...JSON.parse(JSON.stringify(DEF)),q:"",mode:W.mode};
+  if(W.day==="week")setRange(today,plus(today,6));else S.day=W.day;
+  S.cat=W.mode==="kids"?[]:[...W.cat];S.time=[...W.time];S.price=W.price;S.area=[...W.area];
+  if(W.price!=="all")S.pk=true;
+  closeWiz();render(true);
+  const n=base().filter(e=>match(e)).length;
+  toast(n?`מצאתי ${n} אירועים בשבילכם ✨`:"לא מצאתי בדיוק – נסו לוותר על משהו 🙂");
+  const l=$("list");if(l)window.scrollTo({top:l.getBoundingClientRect().top+scrollY-120,behavior:"smooth"});
+}
+
 function render(top){
   document.body.classList.toggle("kids",S.mode==="kids");
   $("h-who").textContent=S.mode==="kids"?"של נינה":"שלנו";document.title=S.mode==="kids"?"הרדאר של נינה":"הרדאר שלנו";
@@ -565,6 +670,8 @@ function render(top){
 }
 function openSheet(on){$("sheet").classList.toggle("on",on);$("ov").classList.toggle("on",on);if(on)renderSheet()}
 
+$("help").onclick=openWiz;$("wiz-x").onclick=closeWiz;$("wiz-bg").onclick=closeWiz;$("evm-x").onclick=closeEv;$("evm-bg").onclick=closeEv;
+document.addEventListener("keydown",x=>{if(x.key==="Escape"){closeEv();closeWiz()}});
 $("m-couple").onclick=()=>{S.mode="couple";S.cat=[];OPEN=null;save();render(true)};
 $("m-kids").onclick=()=>{S.mode="kids";S.cat=[];OPEN=null;save();render(true)};
 $("q").oninput=e=>{S.q=e.target.value;renderDays();renderDeals();renderList()};
@@ -594,7 +701,7 @@ render();
       if(o.aud&&o.aud.length&&!o.aud.includes("מבוגרים")&&!o.aud.includes("ילדים"))return;
       if(o.tags&&o.tags.includes("הורות")&&o.c!=="k")return;
       if(o.ds||o.lg||o.dur)DESC[o.u]=Object.assign({},DESC[o.u]||{},{u:o.u,ds:o.ds||(DESC[o.u]||{}).ds,lg:o.lg||(DESC[o.u]||{}).lg,dur:o.dur||(DESC[o.u]||{}).dur});
-      fresh.push(mk(d,o.t,o.ti,o.ve||"",o.pr??null,o.or??null,o.c||"c",o.dg,o.u||"https://radartlv.co.il/",o.age,o.mem,o.img,o.ds,o.tags,o.aud));
+      fresh.push(mk(d,o.t,o.ti,o.ve||"",o.pr??null,o.or??null,o.c||"c",o.dg,o.u||"https://radartlv.co.il/",o.age,o.mem,o.img,o.ds,o.tags,o.aud,o.x,o.y));
     })});
     if(fresh.length){ev=fresh;render()}
     if(j.updated)$("upd").innerHTML="עודכן "+esc(j.updated)+"<br>ישירות מהעירייה, דיגיתל, מרכזים קהילתיים ומקומות בעיר";

@@ -210,11 +210,11 @@ async function extractTLV() {
     const K = tlvClass(ints, v(x, "TlvAudienceId"));
     const kids = K.kidsAud, adult = K.adultAud;
     if (K.skip) continue;                                      // רק טף/ותיקים/נוער, או הורות
-    if (/ספורט ובריאות/.test(ints) && !/מחול|אירועי חוצות|קהילות|תאטרון|מופעים/.test(ints)) continue;
+    const isSport = /ספורט ובריאות/.test(ints) && !/מחול|אירועי חוצות|קהילות|תאטרון|מופעים/.test(ints) || /פילאטיס|יוגה|אימון|קבוצת ריצה|ריצה|פלדנקרייז|ספורט|כושר/.test(ti);
     if (/^(חינוך והורות[^;]*;?)+$/.test(ints) && !kids) continue;
     const isWork = /סדנ|workshop/i.test(ti);
-    if (/קורס|השתלמות|פילאטיס|יוגה|אימון|לרקדנים|בלט קלאסי|פלור בר|קבוצת ריצה/.test(ti)) continue;
-    if (!isWork && /קבוצת |חוג |סדרת מפגשים|שיעור /.test(ti + " " + sum.slice(0, 80))) continue;
+    if (/קורס|השתלמות|לרקדנים/.test(ti)) continue;
+    if (!isWork && !isSport && /קבוצת |חוג |סדרת מפגשים|שיעור /.test(ti + " " + sum.slice(0, 80))) continue;
     // מחיר
     const nums = (cost.match(/\d+/g) || []).map(Number).filter((n) => n < 2000);
     let pr = null;
@@ -223,7 +223,9 @@ async function extractTLV() {
     if (pr !== null && pr > 200) continue;
     // קטגוריה
     let c = "c";
+    if (isSport) c = "sp";
     if (K.kidsEvent) c = "k";
+    else if (isSport) c = "sp";
     else if (/וקולנוע\s+קולנוע/.test(ints) || /הקרנ|סרט|סינמה|קולנוע/.test(ti)) c = "f";
     else if (/וקולנוע\s+תאטרון|\)\s+מחול/.test(ints) || /הצגה|מחול/.test(ti)) c = "t";
     else if (/מוזיקה/.test(ints) || /הופעה|קונצרט|מופע/.test(ti)) c = "m";
@@ -237,7 +239,7 @@ async function extractTLV() {
     out.push({
       d, t: a[1] === "00:00" ? "10:00" : a[1], ti, ve: ad.replace(/ 1$/, "") || "תל אביב־יפו", pr, or: null, c,
       dg: v(x, "TlvIsBenefit") === "True", u: BASE + v(x, "WebID") + "&ListID=" + v(x, "ListID") + "&ItemID=" + v(x, "ListItemID"),
-      age, mem: null, ds: sum.slice(0, 220) || null, org: "עיריית תל אביב־יפו", tags: K.tags, aud: K.aud, img: (() => { const raw = String((x.TlvMainPicture && x.TlvMainPicture.Value) || ""); const m = raw.match(/src=["']([^"']+)/i) || raw.match(/(https?:\/\/[^\s,"']+\.(?:jpe?g|png|webp)[^\s,"']*)/i) || raw.match(/^(\/[^,\s]+\.(?:jpe?g|png|webp))/i); return m ? new URL(m[1].replace(/&amp;/g, "&"), "https://www.tel-aviv.gov.il").href : null; })(), end: b && b[0] !== a[0] ? b[0] : null,
+      age, mem: null, ds: sum.slice(0, 220) || null, org: "עיריית תל אביב־יפו", tags: K.tags, aud: K.aud, x: +v(x, "TlvAddress1CoordX") || null, y: +v(x, "TlvAddress1CoordY") || null, img: (() => { const raw = String((x.TlvMainPicture && x.TlvMainPicture.Value) || ""); const m = raw.match(/src=["']([^"']+)/i) || raw.match(/(https?:\/\/[^\s,"']+\.(?:jpe?g|png|webp)[^\s,"']*)/i) || raw.match(/^(\/[^,\s]+\.(?:jpe?g|png|webp))/i); return m ? new URL(m[1].replace(/&amp;/g, "&"), "https://www.tel-aviv.gov.il").href : null; })(), end: b && b[0] !== a[0] ? b[0] : null,
     });
   }
   return out;
@@ -279,7 +281,8 @@ function extractCoing() {
     else if (/הופעה|קונצרט|ג'אם|מוזיק/.test(title)) c = "m";
     else if (/מסיבה|הרקדה/.test(title)) c = "p";
     else if (/הצגה|תיאטרון/.test(title)) c = "t";
-    if (/פילאטיס|יוגה|אימון|ספורט לנשים|לימודי שחייה|חל"ד|לידה|תינוק/.test(title)) continue;
+    if (/חל"ד|לידה|תינוק|זחילה|בייבי/.test(title)) continue;
+    if (c !== "k" && /פילאטיס|יוגה|אימון|ספורט|שחייה|כושר|ריצה|פלדנקרייז|זומבה|התעמלות/.test(title)) c = "sp";
     out.push({ d, t: tm ? `${pad(+tm[1])}:${tm[2]}` : "17:00", ti: title, ve: (cand[0] && cand[0] !== title ? cand[0] : orgName) + (addr ? " · " + addr.replace(/^רחוב /, "") : ""),
       pr, or: null, c, dg: false, u: a.href, age: null, mem: null, ds: null, org: orgName, img: imgOf(el) });
   }
@@ -400,7 +403,7 @@ async function extractDigitel() {
       if (K.kidsEvent || /ילדים|לילדים|לכל המשפחה|הצגת ילדים|חנוכה לילדים|שעת סיפור/.test(ti + " " + sm.slice(0, 80))) c = "k";
       out.push({ d, t: st[4] === "00:00" ? "10:00" : st[4], ti, ve: val(x, "TlvAddress1") || val(x, "TlvInstitution"), pr, or, c, dg: true,
         u: BASE + val(x, "WebID") + "&ListID=" + val(x, "ListID") + "&ItemID=" + val(x, "ListItemID"), age: null, mem: null, ds: val(x, "TlvSummary").slice(0, 220) || null,
-        img: im ? new URL(im[1], "https://www.tel-aviv.gov.il").href : null, end: e !== d ? e : null, org: "עיריית תל אביב־יפו (הטבת דיגיתל)", tags: K.tags, aud: K.aud });
+        img: im ? new URL(im[1], "https://www.tel-aviv.gov.il").href : null, end: e !== d ? e : null, org: "עיריית תל אביב־יפו (הטבת דיגיתל)", tags: K.tags, aud: K.aud, x: +val(x, "TlvAddress1CoordX") || null, y: +val(x, "TlvAddress1CoordY") || null });
     }
     return out;
   }
