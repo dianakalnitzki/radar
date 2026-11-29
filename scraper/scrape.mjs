@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
-const { extractDigitel, extractBarby, extractDetail, extractLD, extractGeneric, extractRadical, extractTLV, extractCoing, findPrice } = require("./extract.cjs");
+const { tlvClass, extractDigitel, extractBarby, extractDetail, extractLD, extractGeneric, extractRadical, extractTLV, extractCoing, findPrice } = require("./extract.cjs");
 const VENUES = (() => { try { return JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "venues.json"), "utf8")); } catch (e) { return []; } })();
 const COING = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "coing-groups.json"), "utf8"));
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -83,11 +83,11 @@ async function main() {
       await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
       let evs = [];
       if (!["tlv", "coing", "digitel"].includes(s.kind)) await loadAll(page);
-      if (s.kind === "digitel") evs = await page.evaluate(`(${extractDigitel.toString()})()`);
+      if (s.kind === "digitel") evs = await page.evaluate(`${tlvClass.toString()};(${extractDigitel.toString()})()`);
       else if (s.kind === "barby") evs = await page.evaluate(`(${extractBarby.toString()})()`);
       else
       if (s.kind === "coing") { await page.waitForTimeout(2500); evs = (await page.evaluate(`(${extractCoing.toString()})()`)).events; }
-      else if (s.kind === "tlv") evs = await page.evaluate(`(${extractTLV.toString()})()`);
+      else if (s.kind === "tlv") evs = await page.evaluate(`${tlvClass.toString()};(${extractTLV.toString()})()`);
       else if (s.kind === "auto" || s.kind === "ld") {
         evs = await page.evaluate(`(${extractLD.toString()})(${JSON.stringify(s.opts || {})})`);
         if (!evs.length && s.kind === "auto") evs = await page.evaluate(`(${extractGeneric.toString()})(${JSON.stringify(s.opts || {})})`);
@@ -148,7 +148,7 @@ async function main() {
     if (i < 0) { arr.push(o); continue; }
     const keep = better(o, arr[i]);
     const other = keep === o ? arr[i] : o;
-    arr[i] = { ...keep, ve: keep.src === "direct" && /\d$/.test(keep.ve || "") && other.ve && !/\d$/.test(other.ve) ? other.ve : keep.ve, pr: keep.pr ?? other.pr ?? null, dg: keep.dg || other.dg, ds: keep.ds || other.ds || null, lg: keep.lg || other.lg, dur: keep.dur || other.dur, mem: keep.mem || other.mem || null, age: keep.age || other.age || null, img: keep.img || other.img || null };
+    arr[i] = { ...keep, ve: keep.src === "direct" && /\d$/.test(keep.ve || "") && other.ve && !/\d$/.test(other.ve) ? other.ve : keep.ve, pr: keep.pr ?? other.pr ?? null, dg: keep.dg || other.dg, ds: keep.ds || other.ds || null, lg: keep.lg || other.lg, dur: keep.dur || other.dur, mem: keep.mem || other.mem || null, age: keep.age || other.age || null, img: keep.img || other.img || null, tags: keep.tags || other.tags, aud: keep.aud || other.aud };
   }
   for (const d of Object.keys(days)) days[d].sort((a, b) => a.t.localeCompare(b.t));
 

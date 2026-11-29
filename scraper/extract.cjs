@@ -158,6 +158,26 @@ async function extractRadical() {
   return out;
 }
 
+// קטגוריות וקהל יעד של העירייה (TlvFieldsOfInterests / TlvAudienceId)
+function tlvClass(ints, audIds) {
+  const A = audIds.split(";").map((s) => s.trim());
+  const kidsAud = A.some((k) => ["1", "15", "16", "17"].includes(k));
+  const toddlerOnly = !kidsAud && A.some((k) => ["7", "8", "9", "10", "11"].includes(k));
+  const adultAud = A.some((k) => ["3", "5", "18"].includes(k));
+  const parent = /הורות וטף|הורים לילדים|הורים לנוער|חינוך והורות/.test(ints);
+  const TAGS = [["תאטרון", /וקולנוע\s+תאטרון/], ["קולנוע", /וקולנוע\s+קולנוע/], ["מוזיקה", /\)\s*מוזיקה/], ["מחול", /\)\s*מחול/], ["אמנות", /\)\s*אמנות/],
+    ["מופעים ובידור", /מופעים ובידור/], ["סיורים", /סיורים/], ["הרצאות והעשרה", /הרצאות והעשרה/], ["שעות סיפור", /שעות סיפור/], ["אירועי חוצות", /אירועי חוצות/],
+    ["קהילה", /קהילות/], ["חגים ומסורת", /חגים ומסורת/], ["אוכל", /אוכל/], ["טבע וקיימות", /טבע עירוני|קיימות/], ["הורות", /חינוך והורות|הורות|הורים ל/], ["ספורט", /ספורט ובריאות/]];
+  const tags = TAGS.filter(([, re]) => re.test(ints)).map(([n]) => n);
+  const aud = [];
+  if (A.includes("5") || A.includes("3") || A.includes("18")) aud.push("מבוגרים");
+  if (kidsAud) aud.push("ילדים"); if (A.includes("7") || toddlerOnly) aud.push("טף"); if (A.includes("2")) aud.push("נוער"); if (A.includes("6")) aud.push("ותיקים");
+  // skip: רק טף / נוער / ותיקים, או הרצאות הורות למבוגרים
+  let skip = (!kidsAud && !adultAud) || (parent && !kidsAud) || (/הורים לילדים|הורים לנוער/.test(ints) && /הרצאות/.test(ints));
+  const kidsEvent = kidsAud && (!adultAud || parent || /שעות סיפור/.test(ints));
+  return { tags, aud, skip, kidsEvent, kidsAud, adultAud };
+}
+
 // אתר עיריית תל אביב: הדף Events.aspx טוען את כל האירועים (כ־1,100) לתוך אובייקט Angular בשם eab.items.
 // קוראים משם ישירות – כולל מחיר (TlvPaymentCost), האם בתשלום, הטבת דיגיתל וקהל יעד.
 async function extractTLV() {
@@ -187,10 +207,9 @@ async function extractTLV() {
     if (span > 14) continue;                                   // תערוכות קבע וחוגים ארוכים
     if (/בוטל|מבוטל|הרשמה נסגרה|קול קורא/.test(ti)) continue;
     if (/מפגש מקוון|זום/.test(ad + " " + ti)) continue;
-    const A = v(x, "TlvAudienceId").split(";");
-    const kids = A.some((k) => ["1", "15", "16", "17"].includes(k));
-    const adult = A.some((k) => ["3", "5", "18"].includes(k));
-    if (!kids && !adult) continue;                             // רק טף/ותיקים/נוער
+    const K = tlvClass(ints, v(x, "TlvAudienceId"));
+    const kids = K.kidsAud, adult = K.adultAud;
+    if (K.skip) continue;                                      // רק טף/ותיקים/נוער, או הורות
     if (/ספורט ובריאות/.test(ints) && !/מחול|אירועי חוצות|קהילות|תאטרון|מופעים/.test(ints)) continue;
     if (/^(חינוך והורות[^;]*;?)+$/.test(ints) && !kids) continue;
     const isWork = /סדנ|workshop/i.test(ti);
@@ -204,7 +223,7 @@ async function extractTLV() {
     if (pr !== null && pr > 200) continue;
     // קטגוריה
     let c = "c";
-    if (kids && !adult) c = "k";
+    if (K.kidsEvent) c = "k";
     else if (/וקולנוע\s+קולנוע/.test(ints) || /הקרנ|סרט|סינמה|קולנוע/.test(ti)) c = "f";
     else if (/וקולנוע\s+תאטרון|\)\s+מחול/.test(ints) || /הצגה|מחול/.test(ti)) c = "t";
     else if (/מוזיקה/.test(ints) || /הופעה|קונצרט|מופע/.test(ti)) c = "m";
@@ -218,7 +237,7 @@ async function extractTLV() {
     out.push({
       d, t: a[1] === "00:00" ? "10:00" : a[1], ti, ve: ad.replace(/ 1$/, "") || "תל אביב־יפו", pr, or: null, c,
       dg: v(x, "TlvIsBenefit") === "True", u: BASE + v(x, "WebID") + "&ListID=" + v(x, "ListID") + "&ItemID=" + v(x, "ListItemID"),
-      age, mem: null, ds: sum.slice(0, 220) || null, org: "עיריית תל אביב־יפו", img: (() => { const raw = String((x.TlvMainPicture && x.TlvMainPicture.Value) || ""); const m = raw.match(/src=["']([^"']+)/i) || raw.match(/(https?:\/\/[^\s,"']+\.(?:jpe?g|png|webp)[^\s,"']*)/i) || raw.match(/^(\/[^,\s]+\.(?:jpe?g|png|webp))/i); return m ? new URL(m[1].replace(/&amp;/g, "&"), "https://www.tel-aviv.gov.il").href : null; })(), end: b && b[0] !== a[0] ? b[0] : null,
+      age, mem: null, ds: sum.slice(0, 220) || null, org: "עיריית תל אביב־יפו", tags: K.tags, aud: K.aud, img: (() => { const raw = String((x.TlvMainPicture && x.TlvMainPicture.Value) || ""); const m = raw.match(/src=["']([^"']+)/i) || raw.match(/(https?:\/\/[^\s,"']+\.(?:jpe?g|png|webp)[^\s,"']*)/i) || raw.match(/^(\/[^,\s]+\.(?:jpe?g|png|webp))/i); return m ? new URL(m[1].replace(/&amp;/g, "&"), "https://www.tel-aviv.gov.il").href : null; })(), end: b && b[0] !== a[0] ? b[0] : null,
     });
   }
   return out;
@@ -373,13 +392,15 @@ async function extractDigitel() {
       const { pr, or } = parsePrice(ptxt);
       const raw = val(x, "TlvMainPicture"); const im = raw.match(/src=["']([^"']+)/i) || raw.match(/(\/[^,\s"']+\.(?:jpe?g|png|webp))/i);
       const ti = val(x, "Title"), sm = val(x, "TlvSummary");
+      const K = tlvClass(val(x, "TlvFieldsOfInterests"), val(x, "TlvAudienceId"));
+      if (K.skip && val(x, "TlvAudienceId")) continue;
       let c = "c";
       if (/סינמטק|הקרנ|סרט|קולנוע/.test(ti)) c = "f"; else if (/תיאטרון|הצגה|בהבימה|בקאמרי|בית ליסין|מחזמר|קומדיה/.test(ti)) c = "t";
       else if (/סטנדאפ|סטנד אפ/.test(ti)) c = "s"; else if (/בהופעה|הופעה|קונצרט|מופע|ג'אז|תזמורת|אופרה/.test(ti)) c = "m"; else if (/סדנ/.test(ti)) c = "w";
-      if (/ילדים|לילדים|לכל המשפחה|הצגת ילדים|חנוכה לילדים|שעת סיפור/.test(ti + " " + sm.slice(0, 80))) c = "k";
+      if (K.kidsEvent || /ילדים|לילדים|לכל המשפחה|הצגת ילדים|חנוכה לילדים|שעת סיפור/.test(ti + " " + sm.slice(0, 80))) c = "k";
       out.push({ d, t: st[4] === "00:00" ? "10:00" : st[4], ti, ve: val(x, "TlvAddress1") || val(x, "TlvInstitution"), pr, or, c, dg: true,
         u: BASE + val(x, "WebID") + "&ListID=" + val(x, "ListID") + "&ItemID=" + val(x, "ListItemID"), age: null, mem: null, ds: val(x, "TlvSummary").slice(0, 220) || null,
-        img: im ? new URL(im[1], "https://www.tel-aviv.gov.il").href : null, end: e !== d ? e : null, org: "עיריית תל אביב־יפו (הטבת דיגיתל)" });
+        img: im ? new URL(im[1], "https://www.tel-aviv.gov.il").href : null, end: e !== d ? e : null, org: "עיריית תל אביב־יפו (הטבת דיגיתל)", tags: K.tags, aud: K.aud });
     }
     return out;
   }
@@ -440,4 +461,4 @@ function findPrice() {
   return { pr: null, next, img: ogImg };
 }
 
-module.exports = { extractDigitel, extractBarby, extractDetail, extractLD, extractGeneric, extractRadical, extractTLV, extractCoing, findPrice };
+module.exports = { tlvClass, extractDigitel, extractBarby, extractDetail, extractLD, extractGeneric, extractRadical, extractTLV, extractCoing, findPrice };
