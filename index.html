@@ -326,7 +326,7 @@ const JUNK=/חונכות|קול קורא|התנדבות|מתנדבים|דרוש�
 const SPORT=/פילאטיס|יוגה|אימון|פונקציונלי|פלור בר|פלדנקרייז|מתיחות|stretch|גלישה|קליסטניקס|ריצה|הליכה נורדית|זומבה|ערסלים|טניס|פיקלבול|כדורעף|כדורגל|כדורסל|שחייה|שחיה|רכיבה|אופניים|קרוספיט|ספורט|כושר|התעמלות|טאי צ.י|צ.י קונג|אקרו|קפוארה|בוקס|אגרוף|לחימה|קראטה|ג.ודו|טיפוס|סאפ|חתירה|שייט/i;
 const NOTKID=/18\+|למבוגרים|ג.אז|שירה בציבור|מבוגרים בלבד|סטנדאפ|ערב |מסיבת|בר |אלכוהול|הרצאה/;
 const KIDSTRONG=/קטנטנים|הורים וילדים|הורה וילד|פעוט|אורנה פורת|לכל המשפחה/;
-function mk(d,t,ti,ve,pr,or,c,dg,u,age,mem,img,ds){const U=url(u);if(KIDSTRONG.test(ti))c="k";if(/coing/.test(u)&&/חנוכה/.test(ti)&&!/מבוגרים|ג.אז|ערב|מסיבת חנוכה ב|כריסמס|נרות בכלי/.test(ti))c="k";if(c!=="k"&&(CLASS.test(ti)||SPORT.test(ti)||(arguments[13]&&arguments[13].includes("ספורט")&&!/מופע|הצגה|הופעה/.test(ti))))c="sp";if(c!=="k"&&!NOTKID.test(ti)&&(KID.test(ti+" "+ve+" "+(ds||""))||(c==="t"&&[5,6].includes(new Date(d+"T12:00").getDay())&&t<"13:30")||(age&&/^\d/.test(age)&&parseInt(age)<12)))c="k";if((c==="c"||c==="t"||c==="m")&&/סדנ|workshop/i.test(ti))c="w";if((c==="c"||c==="t")&&FILM.test(ti+" "+ve)&&!/תערוכ|הרצאה בלבד/.test(ti))c="f";if(c!=="k"&&/jaffacinema|cinema\.co\.il|radical\.org\.il\/(calendar\/)?movies/.test(String(u)))c="f";pr=(pr===undefined)?null:pr;or=or||null;const og=orgOf(ti,ve,U);const rad=/רדיקל/.test(ve)||/radical/i.test(U);return {rad,mem:rad?(mem||null):null,id:d+t+ti,d,t,ti,ve,pr,or,c,dg:!!dg,u:U,age:age||null,area:area(ve,u,arguments[15],arguments[16]),img:img||null,tags:arguments[13]||null,aud:arguments[14]||null,src:src(U),org:og.o,muni:og.muni,city:!!og.city,save:(or&&pr!==null&&or>pr)?Math.round((1-pr/or)*100):0}}
+function mk(d,t,ti,ve,pr,or,c,dg,u,age,mem,img,ds){const U=url(u);if(KIDSTRONG.test(ti))c="k";{const AU=arguments[14];if(AU&&AU.length&&(AU.includes("ילדים")||AU.includes("טף"))&&!AU.includes("מבוגרים"))c="k";}if(/coing/.test(u)&&/חנוכה/.test(ti)&&!/מבוגרים|ג.אז|ערב|מסיבת חנוכה ב|כריסמס|נרות בכלי/.test(ti))c="k";if(c!=="k"&&(CLASS.test(ti)||SPORT.test(ti)||(arguments[13]&&arguments[13].includes("ספורט")&&!/מופע|הצגה|הופעה/.test(ti))))c="sp";if(c!=="k"&&!NOTKID.test(ti)&&(KID.test(ti+" "+ve+" "+(ds||""))||(c==="t"&&[5,6].includes(new Date(d+"T12:00").getDay())&&t<"13:30")||(age&&/^\d/.test(age)&&parseInt(age)<12)))c="k";if((c==="c"||c==="t"||c==="m")&&/סדנ|workshop/i.test(ti))c="w";if((c==="c"||c==="t")&&FILM.test(ti+" "+ve)&&!/תערוכ|הרצאה בלבד/.test(ti))c="f";if(c!=="k"&&/jaffacinema|cinema\.co\.il|radical\.org\.il\/(calendar\/)?movies/.test(String(u)))c="f";pr=(pr===undefined)?null:pr;or=or||null;const og=orgOf(ti,ve,U);const rad=/רדיקל/.test(ve)||/radical/i.test(U);return {rad,mem:rad?(mem||null):null,id:d+t+ti,d,t,ti,ve,pr,or,c,dg:!!dg,u:U,age:age||null,area:area(ve,u,arguments[15],arguments[16]),img:img||null,tags:arguments[13]||null,aud:arguments[14]||null,audtxt:arguments[17]||null,src:src(U),org:og.o,muni:og.muni,city:!!og.city,save:(or&&pr!==null&&or>pr)?Math.round((1-pr/or)*100):0}}
 let ev=E.map(r=>mk(...r));
 
 const BEM={"sp": "🏃", "f": "🎬", "w": "🎨", "m": "🎵", "t": "🎭", "s": "🎤", "c": "🖼️", "p": "🪩", "k": "🧸"};
@@ -593,7 +593,7 @@ function card(e){
    <div class="ev-d">
      <div class="about">
        <div class="about-h">על האירוע</div>
-       ${(e.tags&&e.tags.length)||(e.aud&&e.aud.length)?`<div class="tagrow">${(e.tags||[]).map(x=>`<span class="tg">${esc(x)}</span>`).join("")}${(e.aud||[]).map(x=>`<span class="tg aud">👥 ${esc(x)}</span>`).join("")}</div>`:""}
+       ${(e.tags&&e.tags.length)||(e.aud&&e.aud.length)?`<div class="tagrow">${(e.tags||[]).map(x=>`<span class="tg">${esc(x)}</span>`).join("")}${(e.aud||[]).map(x=>`<span class="tg aud">👥 ${esc(x)}</span>`).join("")}</div>`:""}${e.audtxt?`<div class="tg aud" style="display:inline-block;margin-bottom:6px">קהל יעד: ${esc(e.audtxt)}</div>`:""}
        ${DESC[e.u]&&(DESC[e.u].lg||DESC[e.u].ds)?`<p class="about-p">${esc(DESC[e.u].lg||DESC[e.u].ds)}</p>`:""}
        <p class="about-p muted">${esc(autoLong(e))}</p>
        <a class="act primary big" href="${esc(e.u)}" target="_blank" rel="noopener">לעמוד האירוע המלא ↗<small>${e.pr===0?"פרטים והרשמה":"תיאור מלא, ליהוק וכרטיסים"} · ${esc(e.src)}</small></a>
@@ -714,7 +714,7 @@ render();
       if(o.aud&&o.aud.length&&!o.aud.includes("מבוגרים")&&!o.aud.includes("ילדים"))return;
       if(o.tags&&o.tags.includes("הורות")&&o.c!=="k")return;
       if(o.ds||o.lg||o.dur)DESC[o.u]=Object.assign({},DESC[o.u]||{},{u:o.u,ds:o.ds||(DESC[o.u]||{}).ds,lg:o.lg||(DESC[o.u]||{}).lg,dur:o.dur||(DESC[o.u]||{}).dur});
-      fresh.push(mk(d,o.t,o.ti,o.ve||"",o.pr??null,o.or??null,o.c||"c",o.dg,o.u||"https://radartlv.co.il/",o.age,o.mem,o.img,o.ds,o.tags,o.aud,o.x,o.y));
+      fresh.push(mk(d,o.t,o.ti,o.ve||"",o.pr??null,o.or??null,o.c||"c",o.dg,o.u||"https://radartlv.co.il/",o.age,o.mem,o.img,o.ds,o.tags,o.aud,o.x,o.y,o.audtxt));
     })});
     if(fresh.length){ev=fresh;render()}
     if(j.updated)$("upd").innerHTML="עודכן "+esc(j.updated)+"<br>ישירות מהעירייה, דיגיתל, מרכזים קהילתיים ומקומות בעיר";

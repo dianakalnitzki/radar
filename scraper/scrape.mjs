@@ -148,7 +148,7 @@ async function main() {
     if (i < 0) { arr.push(o); continue; }
     const keep = better(o, arr[i]);
     const other = keep === o ? arr[i] : o;
-    arr[i] = { ...keep, ve: keep.src === "direct" && /\d$/.test(keep.ve || "") && other.ve && !/\d$/.test(other.ve) ? other.ve : keep.ve, pr: keep.pr ?? other.pr ?? null, dg: keep.dg || other.dg, ds: keep.ds || other.ds || null, lg: keep.lg || other.lg, dur: keep.dur || other.dur, mem: keep.mem || other.mem || null, age: keep.age || other.age || null, img: keep.img || other.img || null, tags: keep.tags || other.tags, aud: keep.aud || other.aud, x: keep.x || other.x, y: keep.y || other.y };
+    arr[i] = { ...keep, ve: keep.src === "direct" && /\d$/.test(keep.ve || "") && other.ve && !/\d$/.test(other.ve) ? other.ve : keep.ve, pr: keep.pr ?? other.pr ?? null, dg: keep.dg || other.dg, ds: keep.ds || other.ds || null, lg: keep.lg || other.lg, dur: keep.dur || other.dur, mem: keep.mem || other.mem || null, age: keep.age || other.age || null, img: keep.img || other.img || null, tags: keep.tags || other.tags, aud: keep.aud || other.aud, audtxt: keep.audtxt || other.audtxt, x: keep.x || other.x, y: keep.y || other.y };
   }
   for (const d of Object.keys(days)) days[d].sort((a, b) => a.t.localeCompare(b.t));
 
@@ -188,6 +188,30 @@ async function main() {
   };
   await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { while (noImg.length) await imgLook(noImg.shift()); }));
   report.images = imgDone;
+  // קהל יעד מתוך התיאור בעמוד האירוע ("קהל יעד: ילדים בגילאי 4–10 והוריהם", "מיועד ל...")
+  let audDone = 0;
+  const noAud = Object.keys(days).sort().flatMap((d) => days[d].filter((e) => !(e.aud && e.aud.length) && e.u && !e._au && !/\?show=/.test(e.u))).slice(0, 220);
+  const audLook = async (e) => {
+    const page = await ctx.newPage();
+    try {
+      await page.route(/\.(png|jpe?g|webp|gif|css|woff2?|mp4)(\?|$)/i, (r) => r.abort());
+      await page.goto(e.u, { waitUntil: "domcontentloaded", timeout: 20000 });
+      await page.waitForTimeout(1200);
+      const txt = await page.evaluate(() => (document.body.innerText || "").replace(/[ \t]+/g, " "));
+      const m = txt.match(/קהל(?: ה)?(?:-| )?יעד[:\s]*([^\n]{3,90})/) || txt.match(/(?:מתאים|מיועד|מיועדת|מתאימה)\s+(ל[^\n.]{3,70})/) || txt.match(/((?:לגילאי|לגילי|גילאי|לגיל)\s*\d[^\n.]{0,40})/);
+      if (m) {
+        const s = m[1]; const A = [];
+        if (/מבוגר|18\+|צעירים|צעירות|סטודנט|כל הגילאים|לכל הגיל/.test(s)) A.push("מבוגרים");
+        if (/ילד|פעוט|הורים|משפח|גן|כית|קטנטנ|גילאי\s*[2-9]\b|גילאי\s*[2-9]\s*[-–]|לגילי\s*[2-9]/.test(s)) A.push("ילדים");
+        if (/נוער|נערים|נערות|תיכון/.test(s)) A.push("נוער");
+        if (/ותיק|60\+|גמלא|גיל הזהב|הגיל השלישי/.test(s)) A.push("ותיקים");
+        if (A.length) { e.aud = A; audDone++; }
+        e.audtxt = s.trim().slice(0, 90);
+      }
+    } catch (err) {} finally { e._au = 1; await page.close(); }
+  };
+  await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { while (noAud.length) await audLook(noAud.shift()); }));
+  report.audiences = audDone;
   report.priceLookups = `${filled}/${looked}`;
   await browser.close();
 
