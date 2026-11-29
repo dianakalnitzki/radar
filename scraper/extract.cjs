@@ -213,8 +213,8 @@ async function extractTLV() {
     const isSport = /ספורט ובריאות/.test(ints) && !/מחול|אירועי חוצות|קהילות|תאטרון|מופעים/.test(ints) || /פילאטיס|יוגה|אימון|קבוצת ריצה|ריצה|פלדנקרייז|ספורט|כושר/.test(ti);
     if (/^(חינוך והורות[^;]*;?)+$/.test(ints) && !kids) continue;
     const isWork = /סדנ|workshop/i.test(ti);
-    if (/קורס|השתלמות|לרקדנים/.test(ti)) continue;
-    if (!isWork && !isSport && /קבוצת |חוג |סדרת מפגשים|שיעור /.test(ti + " " + sum.slice(0, 80))) continue;
+    if (/השתלמות|לרקדנים/.test(ti)) continue;
+    const isClass = !isWork && /קבוצת |חוג |חוגי |סדרת מפגשים|שיעור |קורס/.test(ti + " " + sum.slice(0, 80));
     // מחיר
     const nums = (cost.match(/\d+/g) || []).map(Number).filter((n) => n < 2000);
     let pr = null;
@@ -223,7 +223,7 @@ async function extractTLV() {
     if (pr !== null && pr > 200) continue;
     // קטגוריה
     let c = "c";
-    if (isSport) c = "sp";
+    if (isSport || isClass) c = "sp";
     if (K.kidsEvent) c = "k";
     else if (isSport) c = "sp";
     else if (/וקולנוע\s+קולנוע/.test(ints) || /הקרנ|סרט|סינמה|קולנוע/.test(ti)) c = "f";
