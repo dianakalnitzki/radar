@@ -1,49 +1,32 @@
 
 
-===== https://www.coing.co/TLV_Herzl107_liveshow/292330
-{
- "og": "https://org-images.coing.co/5/hubs/eb8e5ad3283871d9d27b82757d101d31.jpeg",
- "imgs": [
-  "40x40 si_w https://cdn.userway.org/widgetapp/images/spin_wh.svg",
-  "60x60 ui_w https://cdn.userway.org/widgetapp/images/body_wh.svg",
-  "40x40 si_w https://cdn.userway.org/widgetapp/images/spin_wh.svg",
-  "107x107  https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png",
-  "289x110  https://org-images.coing.co/lgcy/consumer/communities-logos/9317efa474b32e5d427cfd8f41f443fd.png",
-  "594x117 footer-bewith-logo https://www.coing.co/static-icons/beWithLogo.svg",
-  "5760x1362  https://www.coing.co/static-icons/with-cover.png",
-  "512x512  https://www.coing.co/static-icons/calendar/google-calendar.png",
-  "512x512  https://www.coing.co/static-icons/calendar/365-calendar.png",
-  "256x256  https://www.coing.co/static-icons/calendar/apple-calendar.png",
-  "512x512  https://www.coing.co/static-icons/calendar/outlook-calendar.png"
- ],
- "bgs": [
-  "url(\"https://org-images.coing.co/5/hubs/eb8e5ad3283871d9d27b82757d101d31.jpeg\")",
-  "url(\"https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png\")",
-  "url(\"https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png\")",
-  "url(\"https://org-images.coing.co/5/hubs/1fb215b5a835863d28cdff428c73dc0a.jpeg\")",
-  "url(\"https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png\")",
-  "url(\"https://org-images.coing.co/5/hubs/1fb215b5a835863d28cdff428c73dc0a.jpeg\")",
-  "url(\"https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png\")",
-  "url(\"https://org-images.coing.co/5/hubs/1fb215b5a835863d28cdff428c73dc0a.jpeg\")",
-  "url(\"https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png\")",
-  "url(\"https://org-images.coing.co/5/hubs/1fb215b5a835863d28cdff428c73dc0a.jpeg\")"
- ]
-}
+===== https://radical.org.il/calendar/
+final: https://radical.org.il/calendar/ | title: אירועים - רדיקל | Radical
+LD events: 0
+  
+GENERIC: 44
+  2026-11-30 | 18:30 | פילוסופים נגד אלוהים יום שני, 30/11 18:30 |  | מה קורה בבית רדיקל
+  2026-11-30 | 18:30 | פארמוויל יום שלישי, 01/12 19:30 |  | מה קורה בבית רדיקל
+  2026-11-30 | 18:30 | רותם בר אור יום רביעי, 02/12 20:00 |  | מה קורה בבית רדיקל
+  2026-11-30 | 18:30 | איך לעבור רדיפה פוליטית יום רביעי, 02/12 20:30 |  | מה קורה בבית רדיקל
+ANGULAR: null
+LINKS:
+  https://radical.org.il/calendar/#content
+  https://radical.org.il/calendar/
+  https://radical.org.il/calendar/auditorium/
+  https://radical.org.il/calendar/hamartef/
+  https://radical.org.il/calendar/movies/
+  https://radical.org.il/calendar/#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6Ijc0MyIsInRvZ2dsZSI6dHJ1ZX0%3D
 
-===== https://www.coing.co/TLV_Herzl107_liveshow
-{
- "og": "https://org-images.coing.co/5/hubs/ea4eb60b2b49b33a136515cf96c5b4aa.jpeg",
- "imgs": [
-  "40x40 si_w https://cdn.userway.org/widgetapp/images/spin_wh.svg",
-  "60x60 ui_w https://cdn.userway.org/widgetapp/images/body_wh.svg",
-  "40x40 si_w https://cdn.userway.org/widgetapp/images/spin_wh.svg",
-  "107x107  https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png",
-  "289x110  https://org-images.coing.co/lgcy/consumer/communities-logos/9317efa474b32e5d427cfd8f41f443fd.png",
-  "594x117 footer-bewith-logo https://www.coing.co/static-icons/beWithLogo.svg",
-  "5760x1362  https://www.coing.co/static-icons/with-cover.png"
- ],
- "bgs": [
-  "url(\"https://org-images.coing.co/lgcy/consumer/communities-images/74a0a812f1a7953841089cef70e25a87.png\")",
-  "url(\"https://org-images.coing.co/5/hubs/1fb215b5a835863d28cdff428c73dc0a.jpeg\")"
- ]
-}
+===== https://radical.org.il/events/
+final: https://radical.org.il/product/ | title: Page not found - רדיקל | Radical
+LD events: 0
+  
+GENERIC: 0
+  
+ANGULAR: null
+LINKS:
+  https://radical.org.il/calendar/
+  https://radical.org.il/calendar/auditorium/
+  https://radical.org.il/calendar/hamartef/
+  https://radical.org.il/calendar/movies/
