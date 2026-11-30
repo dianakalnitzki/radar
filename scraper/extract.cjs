@@ -129,7 +129,7 @@ async function extractRadical() {
     cards.push({ d, t: tm ? `${pad(+tm[1])}:${tm[2]}` : "20:00", ti: title, u: a.href });
   }
   const out = [];
-  for (const c of cards.slice(0, 60)) {
+  for (const c of cards.slice(0, 90)) {
     let mem = null, pr = null, ds = null, t = c.t;
     try {
       const html = await fetch(c.u).then((r) => r.text());
@@ -153,7 +153,7 @@ async function extractRadical() {
     if (/מסיבה|רייב|קרנבל|DJ/i.test(blob)) cat = "p";
     if (/סטנד/.test(blob)) cat = "s";
     if (/בוק קלאב|מועדון קריאה|סאונה/.test(c.ti)) cat = "c";
-    out.push({ d: c.d, t, ti: c.ti, ve: /hamartef/.test(location.href) ? "בית רדיקל – המרתף" : "בית רדיקל", pr, or: null, c: cat, dg: false, u: c.u, age: null, mem, ds, img: c.img || null });
+    out.push({ d: c.d, t, ti: c.ti, ve: /hamartef/.test(location.href) ? "בית רדיקל – המרתף" : /auditorium/.test(location.href) ? "בית רדיקל – האודיטוריום" : "בית רדיקל", pr, or: null, c: cat, dg: false, u: c.u, age: null, mem, ds, img: c.img || null });
   }
   return out;
 }

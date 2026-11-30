@@ -374,7 +374,7 @@ function match(e,skipDay){
   if(S.pk&&e.pr===null&&e.mem!=="free")return false;
   if(S.mode==="couple"&&S.cat.length&&!S.cat.includes(e.c))return false;
   if(S.area.length&&!S.area.includes(e.area))return false;
-  if(S.srcf.length&&!S.srcf.some(k=>k==="dgl"?e.dg:k==="venue"?/barby|levontin|tzavta|habima|cameri|hasimta|suzannedellal|radical/.test(e.u):k==="gov"?(/tel-aviv\.gov\.il/.test(e.u)||e.city):k==="cc"?/coing\.co/.test(e.u):k==="st"?/secrettelaviv/.test(e.u):k==="rad"?/רדיקל/.test(e.ve)||/radical/i.test(e.u):/קולנוע יפו/.test(e.ve)||/jaffacinema/.test(e.u)))return false;
+  if(S.srcf.length&&!S.srcf.some(k=>k==="dgl"?e.dg:k==="rdc"?/radical\.org\.il/.test(e.u):k==="venue"?/barby|levontin|tzavta|habima|cameri|hasimta|suzannedellal|radical/.test(e.u):k==="gov"?(/tel-aviv\.gov\.il/.test(e.u)||e.city):k==="cc"?/coing\.co/.test(e.u):k==="st"?/secrettelaviv/.test(e.u):k==="rad"?/רדיקל/.test(e.ve)||/radical/i.test(e.u):/קולנוע יפו/.test(e.ve)||/jaffacinema/.test(e.u)))return false;
   return true;
 }
 const sortK=e=>e.d+String(mins(e.t)).padStart(4,"0");
@@ -441,7 +441,7 @@ function renderSheet(){
   $("fs-cat").style.display=S.mode!=="couple"?"none":"";
   const fc=$("f-cat");fc.innerHTML="";Object.entries(CATS).filter(([k])=>k!=="sp").forEach(([k,l])=>chip(fc,l,S.cat.includes(k),()=>{tog(S.cat,k);renderSheet()}));
   const fa=$("f-area");fa.innerHTML="";AREAS.map(a=>a[0]).forEach(a=>chip(fa,a,S.area.includes(a),()=>{tog(S.area,a);renderSheet()}));
-  const fs=$("f-src");fs.innerHTML="";[["gov","🏛️ עיריית תל אביב"],["dgl","💜 דיגיתל"],["venue","🎭 מקומות בעיר"],["cc","🏘️ מרכזים קהילתיים"],["rad","💡 בית רדיקל"],["jc","🎬 קולנוע יפו"]].forEach(([k,l])=>chip(fs,l,S.srcf.includes(k),()=>{tog(S.srcf,k);renderSheet()}));
+  const fs=$("f-src");fs.innerHTML="";[["gov","🏛️ עיריית תל אביב"],["dgl","💜 דיגיתל"],["rdc","💡 בית רדיקל"],["venue","🎭 מקומות בעיר"],["cc","🏘️ מרכזים קהילתיים"],["rad","💡 בית רדיקל"],["jc","🎬 קולנוע יפו"]].forEach(([k,l])=>chip(fs,l,S.srcf.includes(k),()=>{tog(S.srcf,k);renderSheet()}));
   const fm=$("f-more");fm.innerHTML="";
   chip(fm,"💰 רק עם מחיר ידוע",S.pk,()=>{S.pk=!S.pk;renderSheet()});
   chip(fm,"💜 רק הטבות דיגיתל",S.dg,()=>{S.dg=!S.dg;renderSheet()},"dg");

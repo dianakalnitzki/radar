@@ -29,6 +29,8 @@ const SOURCES = TEST || (process.env.SOURCES_JSON ? JSON.parse(process.env.SOURC
   { url: "https://www.tel-aviv.gov.il/Visitors/Events/Pages/Events.aspx", kind: "tlv", direct: true },
   ...COING.map((url) => ({ url, kind: "coing", direct: true })),   // המרכזים הקהילתיים של העירייה
   { url: "https://radical.org.il/", kind: "radical", direct: true },
+  { url: "https://radical.org.il/calendar/", kind: "radical", direct: true },
+  { url: "https://radical.org.il/calendar/auditorium/", kind: "radical", direct: true },
   { url: "https://radical.org.il/calendar/hamartef/", kind: "radical", direct: true },
   { url: "https://radical.org.il/calendar/movies/", kind: "radical", direct: true },
   ...VENUES.map((v) => ({ url: v.url, kind: v.kind || "auto", direct: true, opts: { forceVenue: v.name, defaultCat: v.cat, ...(v.opts || {}) }, name: v.name })),
